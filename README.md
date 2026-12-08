@@ -2,7 +2,7 @@
 
 Interfaz web desarrollada con **Python + Flask, HTML, CSS y JavaScript**. Incluye:
 - Planteles: búsqueda por nombre/municipio y filtro por tipo.
-- Oferta educativa: catálogo de 309 programas y 27 instituciones importados de `DET_Carreras.xlsx`, con búsqueda y filtro por plantel. El Excel no especifica modalidades.
+- Oferta educativa: catálogo de 308 programas y 27 instituciones importados de `DET_Carreras.xlsx`, con búsqueda y filtro por plantel. El Excel no especifica modalidades.
 - Unidad de Género: acciones institucionales y acceso al informe PDF proporcionado.
 - Dirección: resumen de estructura según el Manual Específico de Organización 2023.
 - Identidad gráfica: logotipo oficial extraído de la hoja membretada 2026.
