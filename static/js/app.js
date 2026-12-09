@@ -5,6 +5,13 @@ const state = { planteles: [], programas: [], visiblePlanteles: [], selectedScho
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+function formatSiteLabel(url) {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return "Sitio oficial";
+  }
+}
 function normalize(value) {
   return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es-MX").replace(/[^a-z0-9]+/g, " ").trim();
 }
@@ -35,8 +42,9 @@ function renderPlanteles(items) {
     <article class="plantel-item" data-plantel-row="${p.id}">
       <div class="plantel-badge">${escapeHTML(p.siglas)}</div>
       <div class="plantel-info"><h3>${escapeHTML(p.nombre)}</h3>
-      <p>${escapeHTML(p.municipio)} · <span class="plantel-type">${escapeHTML(p.tipo)}</span></p></div>
-      <button class="arrow-link" title="Ver información" data-plantel="${p.id}">↗</button>
+      <p>${escapeHTML(p.municipio)} · <span class="plantel-type">${escapeHTML(p.tipo)}</span></p>
+      ${p.sitio ? `<a class="plantel-site-link" href="${escapeHTML(p.sitio)}" target="_blank" rel="noopener" title="${escapeHTML(p.sitio)}">${escapeHTML(formatSiteLabel(p.sitio))} ↗</a>` : ""}</div>
+      ${p.sitio ? `<a class="arrow-link" title="Visitar sitio oficial de ${escapeHTML(p.nombre)}" href="${escapeHTML(p.sitio)}" target="_blank" rel="noopener" aria-label="Visitar sitio oficial de ${escapeHTML(p.nombre)}">↗</a>` : `<button class="arrow-link" title="Ver información" data-plantel="${p.id}">↗</button>`}
     </article>`).join("") : `<div class="empty-state">No encontramos planteles con esos criterios.</div>`;
   renderPlantelMap(items);
 }
@@ -119,9 +127,9 @@ function renderSchools() {
         <span class="school-card-type">${escapeHTML(school.tipo)}</span>
         <strong>${escapeHTML(school.nombre)}</strong>
         <span class="school-card-location">⌖ ${escapeHTML(school.municipio)}</span>
-        <span class="school-contact-note">Contacto oficial no incluido en los datos recibidos</span>
+        <span class="school-contact-note ${school.sitio ? "school-has-site" : ""}">${school.sitio ? `Sitio oficial: ${escapeHTML(formatSiteLabel(school.sitio))}` : "Sitio oficial no incluido en los datos recibidos"}</span>
       </button>
-      <div class="school-card-footer"><span>${programCount} ${programCount === 1 ? "carrera" : "carreras"}</span><button data-show-careers="${school.id}">Ver carreras ↗</button></div>
+      <div class="school-card-footer"><span>${programCount} ${programCount === 1 ? "carrera" : "carreras"}</span><div class="school-card-actions">${school.sitio ? `<a class="school-site-link" href="${escapeHTML(school.sitio)}" target="_blank" rel="noopener">Sitio oficial ↗</a>` : ""}<button data-show-careers="${school.id}">Ver carreras →</button></div></div>
     </article>`;
   }).join("") : `<div class="empty-state">No encontramos escuelas con esos criterios.</div>`;
 }
@@ -134,7 +142,7 @@ function selectSchool(schoolId) {
     <span class="eyebrow">ESCUELA SELECCIONADA</span>
     <h3>${escapeHTML(school.nombre)}</h3>
     <p class="school-detail-type">${escapeHTML(school.tipo)}</p>
-    <dl><div><dt>Ubicación</dt><dd>${escapeHTML(school.municipio)}, Veracruz</dd></div><div><dt>Contacto</dt><dd>${school.sitio ? `<a href="${escapeHTML(school.sitio)}" target="_blank" rel="noopener">Sitio oficial ↗</a>` : "No incluido en los datos recibidos"}</dd></div></dl>
+    <dl><div><dt>Ubicación</dt><dd>${escapeHTML(school.municipio)}, Veracruz</dd></div><div><dt>Sitio oficial</dt><dd>${school.sitio ? `<a href="${escapeHTML(school.sitio)}" target="_blank" rel="noopener">${escapeHTML(formatSiteLabel(school.sitio))} ↗</a>` : "No incluido en los datos recibidos"}</dd></div></dl>
     <div class="school-detail-programs"><div><h4>Carreras asociadas</h4><span>${programs.length}</span></div>
       ${programs.length ? `<ul>${programs.map(program => `<li><strong>${escapeHTML(program.carrera)}</strong><span>${escapeHTML(program.nivel || "Nivel no especificado")} · ${program.modalidad ? escapeHTML(program.modalidad) : "Modalidad no especificada en la fuente"}</span></li>`).join("")}</ul>` : `<p>No hay carreras asociadas a esta escuela en el catálogo recibido.</p>`}
     </div><button class="button button-primary school-detail-action" data-show-careers="${school.id}">Ver en el catálogo de carreras →</button>
