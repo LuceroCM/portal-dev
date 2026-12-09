@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v='oferta-footer-sticky-1') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v='oferta-footer-sticky-2') }}">
 </head>
 <body>
 <div class="app-shell">
@@ -176,9 +176,13 @@
     <footer class="site-footer" id="portal-footer">
       <div class="footer-column footer-location">
         <h2>UBICACIÓN</h2>
-        <p>Todos los derechos reservados © 2019</p>
-        <address>Tel. 01 (228) 815 5989 – 842 6470<br>Calle Manuel R. Gutiérrez No. 12<br>Col. Del Maestro<br>Xalapa, Veracruz, México.</address>
-        <iframe title="Mapa de ubicación de la Dirección de Educación Tecnológica en Xalapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Calle%20Manuel%20R.%20Guti%C3%A9rrez%2012%2C%20Col.%20Del%20Maestro%2C%20Xalapa%2C%20Veracruz&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+        <div class="footer-location-body">
+          <div class="footer-location-info">
+            <p>Todos los derechos reservados © 2019</p>
+            <address>Tel. 01 (228) 815 5989 – 842 6470<br>Calle Manuel R. Gutiérrez No. 12<br>Col. Del Maestro<br>Xalapa, Veracruz, México.</address>
+          </div>
+          <iframe title="Mapa de ubicación de la Dirección de Educación Tecnológica en Xalapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Calle%20Manuel%20R.%20Guti%C3%A9rrez%2012%2C%20Col.%20Del%20Maestro%2C%20Xalapa%2C%20Veracruz&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
       </div>
       <div class="footer-column footer-social">
         <div class="footer-social-links" aria-label="Redes sociales"><span aria-label="Facebook" title="Facebook">f</span><span aria-label="X" title="X">𝕏</span><span aria-label="Instagram" title="Instagram">◎</span></div>
@@ -187,7 +191,7 @@
       </div>
       <div class="footer-column footer-recommendations">
         <h2>TE RECOMENDAMOS</h2>
-        <nav aria-label="Enlaces recomendados"><a href="#planteles">Planteles</a><a href="#oferta">Oferta educativa</a><a href="#genero">Unidad de Género</a></nav>
+        <nav class="footer-recommendations-space" aria-label="Enlaces recomendados"></nav>
       </div>
       <a class="back-to-top" href="#top" aria-label="Volver al inicio de la página">⌃</a>
     </footer>
