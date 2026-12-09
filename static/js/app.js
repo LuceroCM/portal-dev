@@ -1,9 +1,20 @@
 const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-const state = { planteles: [], programas: [] };
+const state = { planteles: [], programas: [], visiblePlanteles: [], selectedSchoolId: null };
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function normalize(value) {
+  return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es-MX").replace(/[^a-z0-9]+/g, " ").trim();
+}
+function schoolForProgram(program) {
+  const name = normalize(program.plantel);
+  return state.planteles.find(school => normalize(school.nombre) === name) || null;
+}
+function programsForSchool(schoolId) {
+  const school = state.planteles.find(item => item.id === Number(schoolId));
+  return school ? state.programas.filter(program => schoolForProgram(program)?.id === school.id) : [];
 }
 async function getJSON(url) {
   const response = await fetch(url);
@@ -12,20 +23,48 @@ async function getJSON(url) {
 }
 function setActivePage() {
   const page = (location.hash || "#inicio").slice(1);
-  const valid = ["inicio","planteles","oferta","genero"].includes(page) ? page : "inicio";
+  const valid = ["inicio","direccion","planteles","oferta","genero","difusion","transparencia"].includes(page) ? page : "inicio";
   $$(".page").forEach(el => el.classList.toggle("active", el.id === `page-${valid}`));
   $$("[data-page]").forEach(el => el.classList.toggle("active", el.dataset.page === valid));
   $("#sidebar").classList.remove("open");
 }
 function renderPlanteles(items) {
+  state.visiblePlanteles = items;
   $("#plantelCount").textContent = `${items.length} ${items.length===1?"PLANTEL":"PLANTELES"}`;
   $("#plantelList").innerHTML = items.length ? items.map(p => `
-    <article class="plantel-item">
+    <article class="plantel-item" data-plantel-row="${p.id}">
       <div class="plantel-badge">${escapeHTML(p.siglas)}</div>
       <div class="plantel-info"><h3>${escapeHTML(p.nombre)}</h3>
       <p>${escapeHTML(p.municipio)} · <span class="plantel-type">${escapeHTML(p.tipo)}</span></p></div>
       <button class="arrow-link" title="Ver información" data-plantel="${p.id}">↗</button>
     </article>`).join("") : `<div class="empty-state">No encontramos planteles con esos criterios.</div>`;
+  renderPlantelMap(items);
+}
+function renderPlantelMap(items) {
+  const group = $("#plantelMapMarkers");
+  if (!group) return;
+  const coincident = new Map();
+  const placed = [];
+  const offsets = [[0,0],[48,0],[-48,0],[0,48],[0,-48],[36,36],[-36,36],[36,-36],[-36,-36],[60,24],[-60,-24],[0,72]];
+  group.innerHTML = items.map(p => {
+    const latitude = Number(p.lat);
+    const longitude = Number(p.lon);
+    const x = 49.1 + (longitude + 98.6) / 5.05 * 861.79;
+    const mercator = value => Math.log(Math.tan(Math.PI / 4 + value * Math.PI / 360));
+    const north = mercator(22.47);
+    const south = mercator(17.15);
+    const y = -2 + (north - mercator(latitude)) / (north - south) * 964;
+    const key = `${p.lat},${p.lon}`;
+    const offset = coincident.get(key) || 0;
+    coincident.set(key, offset + 1);
+    const candidates = offset ? offsets.slice(1) : offsets;
+    let point = candidates.map(([dx,dy]) => [x + dx, y + dy]).find(([px,py]) => placed.every(([qx,qy]) => Math.hypot(px-qx,py-qy) >= 44));
+    if (!point) point = [x + (offset % 2 ? 12 : -12), y + 12];
+    placed.push(point);
+    return `<g class="map-marker" transform="translate(${point[0]} ${point[1]})" data-map-plantel="${p.id}" tabindex="0" role="button" aria-label="${escapeHTML(p.nombre)} en ${escapeHTML(p.municipio)}"><circle r="20"></circle><text y="5">${escapeHTML(p.id)}</text><title>${escapeHTML(p.nombre)} · ${escapeHTML(p.municipio)}</title></g>`;
+  }).join("");
+  $("#mapCount").textContent = `${items.length} ${items.length === 1 ? "punto" : "puntos"}`;
+  $("#mapLegendCount").textContent = items.length;
 }
 async function loadPlanteles() {
   const q = $("#plantelSearch").value.trim();
@@ -36,20 +75,89 @@ async function loadPlanteles() {
 }
 function renderPrograms(items) {
   $("#careerCount").textContent = `${items.length} ${items.length===1?"PROGRAMA":"PROGRAMAS"}`;
-  $("#careerList").innerHTML = items.length ? items.map(p => `
+  $("#careerTabCount").textContent = state.programas.length;
+  $("#careerList").innerHTML = items.length ? items.map(p => {
+    const school = schoolForProgram(p);
+    return `
     <article class="career-card">
       <div class="career-icon">⌘</div>
       <h3>${escapeHTML(p.carrera)}</h3>
-      <div class="career-meta"><span>${escapeHTML(p.nivel)}</span><span>${escapeHTML(p.modalidad)}</span></div>
-      <div class="career-plantel">Plantel: <b>${escapeHTML(p.plantel)}</b></div>
-    </article>`).join("") : `<div class="empty-state">No hay programas que coincidan con tu búsqueda.</div>`;
+      <div class="career-meta"><span>${escapeHTML(p.nivel || "Nivel no especificado")}</span><span>${escapeHTML(p.area || "Área no especificada")}</span></div>
+      <div class="career-plantel">Escuela: ${school ? `<button class="career-school-link" data-open-school="${school.id}">${escapeHTML(school.nombre)} ↗</button>` : `<b>${escapeHTML(p.plantel)}</b>`}</div>
+      <span class="modality-tag">${p.modalidad ? escapeHTML(p.modalidad) : "Modalidad no especificada en la fuente"}</span>
+    </article>`;
+  }).join("") : `<div class="empty-state">No hay carreras que coincidan con estos filtros.</div>`;
 }
-async function loadPrograms() {
-  const q = $("#careerSearch").value.trim();
-  const plantel = $("#careerPlantel").value;
-  const params = new URLSearchParams({q,plantel});
-  try { renderPrograms(await getJSON(`/api/oferta?${params}`)); }
-  catch(e) { $("#careerList").innerHTML = `<div class="empty-state">${escapeHTML(e.message)}</div>`; }
+function filterPrograms() {
+  const q = normalize($("#careerSearch").value);
+  const schoolId = $("#careerPlantel").value;
+  const modality = $("#careerModality").value;
+  const results = state.programas.filter(program => {
+    const school = schoolForProgram(program);
+    const matchesQuery = !q || normalize(`${program.carrera} ${program.plantel} ${program.area} ${program.nivel} ${program.modalidad}`).includes(q);
+    const matchesSchool = !schoolId || school?.id === Number(schoolId);
+    const matchesModality = !modality || (modality === "__unreported__" ? !program.modalidad : normalize(program.modalidad) === modality);
+    return matchesQuery && matchesSchool && matchesModality;
+  });
+  renderPrograms(results);
+}
+function renderSchools() {
+  const query = normalize($("#schoolSearch").value);
+  const type = $("#schoolType").value;
+  const filtered = state.planteles.filter(school => {
+    const matchesQuery = !query || normalize(`${school.nombre} ${school.municipio} ${school.tipo}`).includes(query);
+    return matchesQuery && (!type || school.tipo === type);
+  });
+  $("#schoolCount").textContent = `${filtered.length} ${filtered.length === 1 ? "ESCUELA" : "ESCUELAS"}`;
+  $("#schoolTabCount").textContent = state.planteles.length;
+  $("#schoolList").innerHTML = filtered.length ? filtered.map(school => {
+    const programCount = programsForSchool(school.id).length;
+    const selected = school.id === state.selectedSchoolId;
+    return `<article class="school-card ${selected ? "selected" : ""}">
+      <button class="school-card-main" data-school="${school.id}" aria-pressed="${selected}">
+        <span class="school-logo-placeholder"><b>${escapeHTML(school.siglas)}</b><small>Identificador institucional</small></span>
+        <span class="school-card-type">${escapeHTML(school.tipo)}</span>
+        <strong>${escapeHTML(school.nombre)}</strong>
+        <span class="school-card-location">⌖ ${escapeHTML(school.municipio)}</span>
+        <span class="school-contact-note">Contacto oficial no incluido en los datos recibidos</span>
+      </button>
+      <div class="school-card-footer"><span>${programCount} ${programCount === 1 ? "carrera" : "carreras"}</span><button data-show-careers="${school.id}">Ver carreras ↗</button></div>
+    </article>`;
+  }).join("") : `<div class="empty-state">No encontramos escuelas con esos criterios.</div>`;
+}
+function selectSchool(schoolId) {
+  const school = state.planteles.find(item => item.id === Number(schoolId));
+  if (!school) return;
+  state.selectedSchoolId = school.id;
+  const programs = programsForSchool(school.id);
+  $("#schoolDetail").innerHTML = `<div class="school-detail-content">
+    <span class="eyebrow">ESCUELA SELECCIONADA</span>
+    <h3>${escapeHTML(school.nombre)}</h3>
+    <p class="school-detail-type">${escapeHTML(school.tipo)}</p>
+    <dl><div><dt>Ubicación</dt><dd>${escapeHTML(school.municipio)}, Veracruz</dd></div><div><dt>Contacto</dt><dd>${school.sitio ? `<a href="${escapeHTML(school.sitio)}" target="_blank" rel="noopener">Sitio oficial ↗</a>` : "No incluido en los datos recibidos"}</dd></div></dl>
+    <div class="school-detail-programs"><div><h4>Carreras asociadas</h4><span>${programs.length}</span></div>
+      ${programs.length ? `<ul>${programs.map(program => `<li><strong>${escapeHTML(program.carrera)}</strong><span>${escapeHTML(program.nivel || "Nivel no especificado")} · ${program.modalidad ? escapeHTML(program.modalidad) : "Modalidad no especificada en la fuente"}</span></li>`).join("")}</ul>` : `<p>No hay carreras asociadas a esta escuela en el catálogo recibido.</p>`}
+    </div><button class="button button-primary school-detail-action" data-show-careers="${school.id}">Ver en el catálogo de carreras →</button>
+  </div>`;
+  renderSchools();
+}
+function setOfferTab(tabName) {
+  const showSchools = tabName === "schools";
+  $("#schoolsPanel").hidden = !showSchools;
+  $("#careersPanel").hidden = showSchools;
+  $("#schoolsTab").classList.toggle("active", showSchools);
+  $("#careersTab").classList.toggle("active", !showSchools);
+  $("#schoolsTab").setAttribute("aria-selected", String(showSchools));
+  $("#careersTab").setAttribute("aria-selected", String(!showSchools));
+  $("#schoolsTab").tabIndex = showSchools ? 0 : -1;
+  $("#careersTab").tabIndex = showSchools ? -1 : 0;
+  if (!showSchools) $("#careerSearch").focus({preventScroll:true});
+}
+function showSchoolCareers(schoolId) {
+  setOfferTab("careers");
+  $("#careerPlantel").value = String(schoolId);
+  filterPrograms();
+  $("#careersPanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
 const modalContent = {
   prevencion:["Prevención y sensibilización","Sección informativa para difundir actividades, talleres y campañas de prevención. Los calendarios y materiales oficiales se agregarán cuando sean proporcionados por la institución."],
@@ -75,7 +183,13 @@ $("#menuToggle").addEventListener("click",()=>{
   $("#menuToggle").setAttribute("aria-expanded",String(open));
 });
 $("#headerSearch").addEventListener("click",()=>{
-  location.hash==="#oferta"?$("#careerSearch").focus():($("#plantelSearch").focus(),location.hash="#planteles");
+  if (location.hash === "#oferta") {
+    const input = $("#schoolsPanel").hidden ? $("#careerSearch") : $("#schoolSearch");
+    input.focus();
+  } else {
+    location.hash="#planteles";
+    $("#plantelSearch").focus();
+  }
 });
 const slides=$$(".carousel-slide"),dots=$("#carouselDots");
 let slideIndex=0,slideTimer;
@@ -93,14 +207,25 @@ document.addEventListener("keydown",e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){
     e.preventDefault();
     const current=(location.hash||"#inicio").slice(1);
-    (current==="oferta"?$("#careerSearch"):current==="planteles"?$("#plantelSearch"):null)?.focus();
+    (current==="oferta"?($("#schoolsPanel").hidden?$("#careerSearch"):$("#schoolSearch")):current==="planteles"?$("#plantelSearch"):null)?.focus();
   }
 });
 $("#plantelSearch").addEventListener("input",loadPlanteles);
 $("#plantelType").addEventListener("change",loadPlanteles);
-$("#careerSearch").addEventListener("input",loadPrograms);
-$("#careerPlantel").addEventListener("change",loadPrograms);
-$$(".topic-chip").forEach(btn=>btn.addEventListener("click",()=>{$("#careerSearch").value=btn.dataset.query;loadPrograms();}));
+$("#schoolSearch").addEventListener("input",renderSchools);
+$("#schoolType").addEventListener("change",renderSchools);
+$("#careerSearch").addEventListener("input",filterPrograms);
+$("#careerPlantel").addEventListener("change",filterPrograms);
+$("#careerModality").addEventListener("change",filterPrograms);
+$$(".topic-chip").forEach(btn=>btn.addEventListener("click",()=>{$("#careerSearch").value=btn.dataset.query;filterPrograms();}));
+$$('[data-offer-tab]').forEach(tab=>tab.addEventListener("click",()=>setOfferTab(tab.dataset.offerTab)));
+$(".offer-switcher").addEventListener("keydown",e=>{
+  if (!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
+  e.preventDefault();
+  const target=e.key==="Home"||e.key==="ArrowLeft"?"schools":"careers";
+  setOfferTab(target);
+  $(`[data-offer-tab="${target}"]`).focus();
+});
 document.addEventListener("click",e=>{
   const modalBtn=e.target.closest("[data-modal]");
   if(modalBtn) openModal(modalBtn.dataset.modal);
@@ -108,6 +233,31 @@ document.addEventListener("click",e=>{
   if(plantelBtn) {
     const p=state.planteles.find(x=>x.id===Number(plantelBtn.dataset.plantel));
     if(p) { $("#toast").textContent=`${p.nombre} · ${p.municipio}`; $("#toast").classList.add("show"); setTimeout(()=>$("#toast").classList.remove("show"),2500); }
+  }
+  const marker=e.target.closest("[data-map-plantel]");
+  if(marker) selectPlantel(marker.dataset.mapPlantel);
+  const school=e.target.closest("[data-school]");
+  if(school) selectSchool(school.dataset.school);
+  const schoolCareers=e.target.closest("[data-show-careers]");
+  if(schoolCareers) showSchoolCareers(schoolCareers.dataset.showCareers);
+  const openSchool=e.target.closest("[data-open-school]");
+  if(openSchool) {
+    setOfferTab("schools");
+    selectSchool(openSchool.dataset.openSchool);
+    $("#schoolsPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+});
+function selectPlantel(id) {
+  const row = $(`[data-plantel-row="${CSS.escape(String(id))}"]`);
+  if (!row) return;
+  $$(".plantel-item.selected").forEach(item => item.classList.remove("selected"));
+  row.classList.add("selected");
+  row.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("#plantelMapMarkers").addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.closest("[data-map-plantel]")) {
+    e.preventDefault();
+    selectPlantel(e.target.closest("[data-map-plantel]").dataset.mapPlantel);
   }
 });
 $("#modalClose").addEventListener("click",closeModal);
@@ -117,12 +267,20 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 async function init() {
   setActivePage();
   try {
-    state.planteles = await getJSON("/api/planteles");
+    const [planteles, programas] = await Promise.all([getJSON("/api/planteles"), getJSON("/api/oferta")]);
+    state.planteles = planteles;
+    state.programas = programas;
     renderPlanteles(state.planteles);
-    const names = [...new Set(state.planteles.map(p=>p.nombre.replace(/^Instituto Tecnológico Superior de /,"ITS de ").replace(/^Universidad Tecnológica de /,"UT de ").replace(/^Universidad Politécnica de /,"UP de ")))];
-    $("#careerPlantel").innerHTML = `<option value="">Todos los planteles</option>` + names.map(n=>`<option>${escapeHTML(n)}</option>`).join("");
-  } catch(e) { $("#plantelList").innerHTML=`<div class="empty-state">No se pudo conectar con el servidor.</div>`; }
-  try { state.programas = await getJSON("/api/oferta"); renderPrograms(state.programas); }
-  catch(e) { $("#careerList").innerHTML=`<div class="empty-state">No se pudo conectar con el servidor.</div>`; }
+    renderSchools();
+    $("#careerPlantel").innerHTML = `<option value="">Todas las escuelas</option>` + state.planteles.map(school=>`<option value="${school.id}">${escapeHTML(school.nombre)}</option>`).join("");
+    const modalities = [...new Set(state.programas.map(program=>program.modalidad).filter(Boolean))];
+    const missingModalities = state.programas.some(program=>!program.modalidad);
+    $("#careerModality").innerHTML = `<option value="">Todas las modalidades</option>` + modalities.map(item=>`<option value="${escapeHTML(normalize(item))}">${escapeHTML(item)}</option>`).join("") + (missingModalities?`<option value="__unreported__">Sin modalidad reportada</option>`:"");
+    filterPrograms();
+  } catch(e) {
+    $("#plantelList").innerHTML=`<div class="empty-state">No se pudo conectar con el servidor.</div>`;
+    $("#schoolList").innerHTML=`<div class="empty-state">No se pudo cargar la lista de escuelas.</div>`;
+    $("#careerList").innerHTML=`<div class="empty-state">No se pudo cargar el catálogo de carreras.</div>`;
+  }
 }
 init();

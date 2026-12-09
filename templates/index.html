@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v='oferta-footer-sticky-1') }}">
 </head>
 <body>
 <div class="app-shell">
@@ -33,7 +33,7 @@
   </aside>
 
   <main class="main">
-    <header class="topbar">
+    <header class="topbar" id="top">
       <div class="institution-strip">Dirección de Educación Tecnológica del Estado de Veracruz</div>
       <div class="topbar-main">
         <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
@@ -42,8 +42,8 @@
         <div class="social-links" aria-label="Redes sociales"><a href="#redes" aria-label="Facebook">f</a><a href="#redes" aria-label="X">♥</a><a href="#redes" aria-label="Instagram">◎</a><button id="headerSearch" aria-label="Ir a buscar">⌕</button></div>
       </div>
       <nav class="horizontal-nav" aria-label="Secciones">
-        <a href="#" class="nav-disabled nav-current" aria-disabled="true" tabindex="-1">INICIO</a>
-        <a href="#" class="nav-disabled" aria-disabled="true" tabindex="-1">DIRECCIÓN</a>
+        <a href="#inicio" data-page="inicio">INICIO</a>
+        <a href="#direccion" data-page="direccion">DIRECCIÓN</a>
         <a href="#planteles" data-page="planteles">PLANTELES</a>
         <a href="#oferta" data-page="oferta">OFERTA EDUCATIVA</a>
         <a href="#" class="nav-disabled" aria-disabled="true" tabindex="-1">DIFUSIÓN</a>
@@ -68,7 +68,7 @@
         </div>
       </section>
       <section class="home-section pride-section"><div class="home-section-heading"><h2>Orgullo tecnológico</h2><a href="#difusion">VER TODAS <span>›</span></a></div><div class="section-rule"><i></i></div>
-        <div class="pride-grid"><article><span>RED ESTATAL</span><h3>27 sedes con oferta académica</h3><p>El catálogo proporcionado reúne institutos tecnológicos, universidades tecnológicas y politécnicas.</p></article><article><span>POSGRADO</span><h3>Opciones de especialización</h3><p>El catálogo incluye programas de licenciatura, TSU, especialidad, maestría y doctorado.</p></article><article><span>IGUALDAD</span><h3>Comunidad educativa con perspectiva de género</h3><p>La Unidad documenta actividades de formación, acompañamiento y sensibilización.</p></article></div>
+        <div class="pride-grid"><article><span>RED ESTATAL</span><h3>26 sedes con oferta académica</h3><p>El catálogo proporcionado reúne institutos tecnológicos, universidades tecnológicas y politécnicas.</p></article><article><span>POSGRADO</span><h3>Opciones de especialización</h3><p>El catálogo incluye programas de licenciatura, TSU, especialidad, maestría y doctorado.</p></article><article><span>IGUALDAD</span><h3>Comunidad educativa con perspectiva de género</h3><p>La Unidad documenta actividades de formación, acompañamiento y sensibilización.</p></article></div>
       </section>
     </section>
 
@@ -81,59 +81,69 @@
       <div class="page-heading">
         <div><p class="eyebrow">RED ESTATAL DE EDUCACIÓN TECNOLÓGICA</p><h1>Planteles</h1>
         <p class="lead">Conoce las instituciones que forman parte de la educación tecnológica en Veracruz.</p></div>
-        <div class="heading-mark">01 <span>/ DIRECTORIO</span></div>
+        <div class="heading-mark">01 <span>/ UBICACIONES</span></div>
       </div>
-      <div class="search-panel">
-        <label class="search-box"><span>⌕</span><input id="plantelSearch" type="search" placeholder="Buscar plantel por nombre o municipio..." autocomplete="off"><kbd>Ctrl K</kbd></label>
-        <span class="search-hint">Escribe el nombre de una institución o municipio.</span>
+      <div class="search-panel plantel-toolbar">
+        <label class="search-box"><span>⌕</span><input id="plantelSearch" type="search" placeholder="Buscar por institución o municipio..." autocomplete="off"><kbd>Ctrl K</kbd></label>
+        <label class="plantel-filter"><span>Tipo de institución</span><select id="plantelType"><option value="">Todos los tipos</option><option>Instituto Tecnológico Superior</option><option>Universidad Tecnológica</option><option>Universidad Politécnica</option></select></label>
       </div>
-      <div class="section-title"><div><p class="eyebrow">DIRECTORIO ESTATAL</p><h2>Planteles en el estado</h2></div><span class="result-count" id="plantelCount">Cargando...</span></div>
+      <div class="section-title"><div><p class="eyebrow">RED DET VERACRUZ</p><h2>Planteles en el estado</h2></div><span class="result-count" id="plantelCount">Cargando...</span></div>
       <div class="directory-layout">
         <div class="map-card">
-          <div class="map-head"><span>VERACRUZ</span><span class="live-dot">DIRECTORIO</span></div>
-          <div class="veracruz-map" aria-label="Ilustración esquemática del estado de Veracruz">
-            <svg viewBox="0 0 300 390" role="img" aria-label="Mapa esquemático de Veracruz con ubicaciones de referencia">
-              <path class="state-shape" d="M157 13 L182 34 174 61 195 80 182 104 198 127 183 150 197 176 180 200 193 222 171 247 179 273 154 292 159 322 133 346 115 372 95 352 104 325 87 302 99 277 84 252 99 229 84 204 101 181 88 158 108 135 95 110 118 88 107 62 130 45 128 23Z"/>
-              <circle cx="149" cy="73" r="7"/><circle cx="161" cy="161" r="7"/><circle cx="137" cy="259" r="7"/>
-              <text x="165" y="70">Poza Rica</text><text x="174" y="158">Xalapa</text><text x="148" y="278">Veracruz</text>
+          <div class="map-head"><div><span class="eyebrow">UBICACIONES</span><h2>Planteles en Veracruz</h2></div><span class="map-total" id="mapCount">26 puntos</span></div>
+          <div class="veracruz-map">
+            <svg id="plantelMap" viewBox="49.1 -2 861.79 964" role="img" aria-label="Mapa geográfico del estado de Veracruz con límites municipales y marcadores de planteles">
+              <image href="{{ url_for('static', filename='maps/veracruz.svg', v='veracruz-1') }}" x="49.1" y="-2" width="861.79" height="964"/>
+              <g id="plantelMapMarkers"></g>
             </svg>
+            <div class="map-compass" aria-hidden="true">N<span>↑</span></div>
           </div>
-          <p class="map-caption">Ubicaciones ilustrativas. Consulta cada institución para confirmar su dirección.</p>
-          <div class="map-legend"><i></i> Planteles en el directorio</div>
+          <div class="map-footer"><span class="map-legend"><i></i> <b id="mapLegendCount">26</b> ubicaciones</span><a class="map-link" href="https://maps.app.goo.gl/VXMfiVGXMntNi5me8" target="_blank" rel="noopener">Abrir mapa compartido ↗</a></div>
+          <p class="map-caption">Contorno y divisiones municipales: <a href="https://amcharts.com/svg-maps/veracruz-municipalities/" target="_blank" rel="noopener">amCharts · CC BY 4.0</a>. Marcadores por municipio; consulta los puntos originales en el <a href="https://maps.app.goo.gl/VXMfiVGXMntNi5me8" target="_blank" rel="noopener">mapa compartido</a>.</p>
         </div>
         <div class="directory-results">
-          <div class="filter-row">
-            <label for="plantelType">Filtrar por tipo</label>
-            <select id="plantelType">
-              <option value="">Todos los planteles</option>
-              <option>Instituto Tecnológico Superior</option>
-              <option>Universidad Tecnológica</option>
-              <option>Universidad Politécnica</option>
-            </select>
-          </div>
-          <div id="plantelList" class="plantel-list"><div class="loading">Cargando directorio...</div></div>
+          <div class="directory-list-head"><div><span class="eyebrow">RED DE PLANTELES</span><h2>Instituciones</h2></div><span class="list-hint">Selecciona un punto del mapa</span></div>
+          <div id="plantelList" class="plantel-list"><div class="loading">Cargando planteles...</div></div>
         </div>
       </div>
-      <div class="info-banner"><div class="banner-icon">i</div><div><b>¿No encuentras un plantel?</b><p>Prueba con el nombre del municipio o elimina los filtros para consultar el directorio completo.</p></div></div>
+      <div class="info-banner"><div class="banner-icon">i</div><div><b>¿No encuentras un plantel?</b><p>Prueba con el nombre del municipio o elimina los filtros para consultar todas las instituciones.</p></div></div>
     </section>
 
     <section class="page" id="page-oferta">
       <div class="breadcrumb">GOBIERNO DEL ESTADO DE VERACRUZ <span>/</span> OFERTA EDUCATIVA</div>
       <div class="page-heading">
         <div><p class="eyebrow">CATÁLOGO ACADÉMICO DET</p><h1>Oferta educativa</h1>
-        <p class="lead">Explora los 308 programas reportados por 27 instituciones en el catálogo compartido.</p></div>
-        <div class="heading-mark">02 <span>/ PROGRAMAS</span></div>
+        <p class="lead">Explora primero las escuelas de la red y después consulta las carreras vinculadas a cada plantel.</p></div>
+        <div class="heading-mark">02 <span>/ ESCUELAS Y CARRERAS</span></div>
       </div>
-      <div class="offer-search">
-        <label class="search-box"><span>⌕</span><input id="careerSearch" type="search" placeholder="¿Qué carrera te interesa? Ej. Sistemas, Industrial..."></label>
-        <label class="select-box"><span>Plantel</span><select id="careerPlantel"><option value="">Todos los planteles</option></select></label>
+      <div class="offer-switcher" role="tablist" aria-label="Apartados de oferta educativa">
+        <button class="offer-tab active" id="schoolsTab" role="tab" aria-selected="true" aria-controls="schoolsPanel" tabindex="0" data-offer-tab="schools"><span>01</span> Escuelas <b id="schoolTabCount">26</b></button>
+        <button class="offer-tab" id="careersTab" role="tab" aria-selected="false" aria-controls="careersPanel" tabindex="-1" data-offer-tab="careers"><span>02</span> Carreras <b id="careerTabCount">308</b></button>
       </div>
-      <div class="quick-topics">
-        <span>ÁREAS DE INTERÉS</span><button class="topic-chip" data-query="Tecnologías">Tecnología</button><button class="topic-chip" data-query="Ingeniería">Ingeniería</button><button class="topic-chip" data-query="Administración">Negocios</button>
-      </div>
-      <div class="section-title"><div><p class="eyebrow">CATÁLOGO ACADÉMICO</p><h2>Programas disponibles</h2></div><span class="result-count" id="careerCount">Cargando...</span></div>
-      <div id="careerList" class="career-grid"><div class="loading">Cargando programas...</div></div>
-      <div class="info-banner"><div class="banner-icon">!</div><div><b>Información para aspirantes</b><p>La disponibilidad, modalidad, requisitos y fechas de admisión deben confirmarse directamente con cada plantel.</p></div></div>
+      <section class="offer-panel" id="schoolsPanel" role="tabpanel" aria-labelledby="schoolsTab">
+        <div class="section-title offer-section-title"><div><p class="eyebrow">RED DE EDUCACIÓN TECNOLÓGICA</p><h2>Escuelas</h2></div><span class="result-count" id="schoolCount">Cargando...</span></div>
+        <div class="offer-search school-search">
+          <label class="search-box"><span>⌕</span><input id="schoolSearch" type="search" placeholder="Buscar escuela o municipio..." autocomplete="off"></label>
+          <label class="select-box"><span>Tipo</span><select id="schoolType"><option value="">Todos los tipos</option><option>Instituto Tecnológico Superior</option><option>Universidad Tecnológica</option><option>Universidad Politécnica</option></select></label>
+        </div>
+        <div class="schools-layout">
+          <div id="schoolList" class="school-grid"><div class="loading">Cargando escuelas...</div></div>
+          <aside class="school-detail" id="schoolDetail" aria-live="polite"><div class="school-detail-empty"><span>ELIGE UNA ESCUELA</span><h3>Consulta su información</h3><p>Selecciona una tarjeta para ver su ubicación y las carreras asociadas en el catálogo.</p></div></aside>
+        </div>
+      </section>
+      <section class="offer-panel" id="careersPanel" role="tabpanel" aria-labelledby="careersTab" hidden>
+        <div class="offer-search career-search">
+          <label class="search-box"><span>⌕</span><input id="careerSearch" type="search" placeholder="Buscar carrera por nombre..." autocomplete="off"></label>
+          <label class="select-box"><span>Escuela</span><select id="careerPlantel"><option value="">Todas las escuelas</option></select></label>
+          <label class="select-box"><span>Modalidad</span><select id="careerModality"><option value="">Todas las modalidades</option></select></label>
+        </div>
+        <div class="quick-topics">
+          <span>ÁREAS DE INTERÉS</span><button class="topic-chip" data-query="Tecnologías">Tecnología</button><button class="topic-chip" data-query="Ingeniería">Ingeniería</button><button class="topic-chip" data-query="Administración">Negocios</button>
+        </div>
+        <div class="section-title"><div><p class="eyebrow">CATÁLOGO ACADÉMICO</p><h2>Carreras</h2></div><span class="result-count" id="careerCount">Cargando...</span></div>
+        <div id="careerList" class="career-grid"><div class="loading">Cargando carreras...</div></div>
+        <div class="info-banner"><div class="banner-icon">i</div><div><b>Modalidades</b><p>El archivo recibido no especifica modalidades. Se muestran como pendientes de confirmación; no se asignaron modalidades por escuela.</p></div></div>
+      </section>
     </section>
 
     <section class="page" id="page-genero">
@@ -163,8 +173,24 @@
       <p class="disclaimer">Este apartado es una interfaz demostrativa. Los protocolos, contactos y rutas oficiales deberán incorporarse y validarse con la Unidad de Género correspondiente.</p>
       <div class="gender-source"><span>DOCUMENTO DE REFERENCIA</span><p>El informe de actividades de la Unidad de Género DET incluye evidencia de jornadas de capacitación para enlaces de género, talleres y acciones de sensibilización en los planteles.</p><a href="/documentos/actividades-unidad-genero-det.pdf" target="_blank" rel="noopener">Consultar informe de actividades ↗</a></div>
     </section>
-    <footer class="footer"><span>© Dirección de Educación Tecnológica del Estado de Veracruz</span><span>Portal institucional · Prototipo funcional</span></footer>
-    <div class="logo-footer"><img src="{{ url_for('static', filename='img/identidad-veracruz-det.png') }}" alt="Gobierno del Estado de Veracruz, SEV, SEMSyS y DET"></div>
+    <footer class="site-footer" id="portal-footer">
+      <div class="footer-column footer-location">
+        <h2>UBICACIÓN</h2>
+        <p>Todos los derechos reservados © 2019</p>
+        <address>Tel. 01 (228) 815 5989 – 842 6470<br>Calle Manuel R. Gutiérrez No. 12<br>Col. Del Maestro<br>Xalapa, Veracruz, México.</address>
+        <iframe title="Mapa de ubicación de la Dirección de Educación Tecnológica en Xalapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Calle%20Manuel%20R.%20Guti%C3%A9rrez%2012%2C%20Col.%20Del%20Maestro%2C%20Xalapa%2C%20Veracruz&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+      </div>
+      <div class="footer-column footer-social">
+        <div class="footer-social-links" aria-label="Redes sociales"><span aria-label="Facebook" title="Facebook">f</span><span aria-label="X" title="X">𝕏</span><span aria-label="Instagram" title="Instagram">◎</span></div>
+        <p>Dirección de Educación Tecnológica del Estado de Veracruz</p>
+        <strong>478610 <span>visitas</span></strong>
+      </div>
+      <div class="footer-column footer-recommendations">
+        <h2>TE RECOMENDAMOS</h2>
+        <nav aria-label="Enlaces recomendados"><a href="#planteles">Planteles</a><a href="#oferta">Oferta educativa</a><a href="#genero">Unidad de Género</a></nav>
+      </div>
+      <a class="back-to-top" href="#top" aria-label="Volver al inicio de la página">⌃</a>
+    </footer>
   </main>
 </div>
 
@@ -175,6 +201,6 @@
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js', v='oferta-footer-sticky-1') }}"></script>
 </body>
 </html>
