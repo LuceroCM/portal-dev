@@ -3,7 +3,6 @@
   <div class="page-heading">
     <div><p class="eyebrow">RED ESTATAL DE EDUCACIÓN TECNOLÓGICA</p><h1>Planteles</h1>
     <p class="lead">Conoce las instituciones que forman parte de la educación tecnológica en Veracruz.</p></div>
-    <div class="heading-mark">01 <span>/ UBICACIONES</span></div>
   </div>
   <div class="search-panel plantel-toolbar">
     <label class="search-box"><span>⌕</span><input id="plantelSearch" type="search" placeholder="Buscar por institución o municipio..." autocomplete="off"><kbd>Ctrl K</kbd></label>
@@ -20,6 +19,7 @@
         </svg>
         <div class="map-compass" aria-hidden="true">N<span>↑</span></div>
       </div>
+      <div class="map-selected-info" id="mapSelectedInfo" hidden></div>
       <div class="map-footer"><span class="map-legend"><i></i> <b id="mapLegendCount">26</b> ubicaciones</span><a class="map-link" href="https://maps.app.goo.gl/VXMfiVGXMntNi5me8" target="_blank" rel="noopener">Abrir mapa compartido ↗</a></div>
       <p class="map-caption">Contorno y divisiones municipales: <a href="https://amcharts.com/svg-maps/veracruz-municipalities/" target="_blank" rel="noopener">amCharts · CC BY 4.0</a>. Marcadores por municipio; consulta los puntos originales en el <a href="https://maps.app.goo.gl/VXMfiVGXMntNi5me8" target="_blank" rel="noopener">mapa compartido</a>.</p>
     </div>
