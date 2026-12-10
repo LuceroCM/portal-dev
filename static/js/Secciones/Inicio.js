@@ -1,7 +1,9 @@
-function initInicio() {
+(() => {
   const slides = $$(".carousel-slide");
   const dots = $("#carouselDots");
-  if (!slides.length || !dots) return;
+  const prevBtn = $("#prevSlide");
+  const nextBtn = $("#nextSlide");
+  if (!slides.length || !dots || !prevBtn || !nextBtn) return;
 
   let slideIndex = 0;
   let slideTimer;
@@ -15,7 +17,11 @@ function initInicio() {
     });
   }
 
-  dots.innerHTML = "";
+  function restartSlideTimer() {
+    clearInterval(slideTimer);
+    slideTimer = setInterval(() => showSlide(slideIndex + 1), 6500);
+  }
+
   slides.forEach((_, i) => {
     const dot = document.createElement("button");
     dot.type = "button";
@@ -27,20 +33,16 @@ function initInicio() {
     dots.append(dot);
   });
 
-  function restartSlideTimer() {
-    clearInterval(slideTimer);
-    slideTimer = setInterval(() => showSlide(slideIndex + 1), 6500);
-  }
-
-  $("#prevSlide")?.addEventListener("click", () => {
+  prevBtn.addEventListener("click", () => {
     showSlide(slideIndex - 1);
     restartSlideTimer();
   });
-  $("#nextSlide")?.addEventListener("click", () => {
+
+  nextBtn.addEventListener("click", () => {
     showSlide(slideIndex + 1);
     restartSlideTimer();
   });
 
   showSlide(0);
   restartSlideTimer();
-}
+})();
