@@ -51,12 +51,27 @@ function setActivePage() {
     "direccion/planeacion": { page: "direccion", sub: "planeacion", view: "planeacion" },
     "direccion/vinculacion": { page: "direccion", sub: "vinculacion", view: "vinculacion" },
     "direccion/administrativo": { page: "direccion", sub: "administrativo", view: "administrativo" },
-    "direccion/juridico": { page: "direccion", sub: "juridico", view: "juridico" }
+    "direccion/juridico": { page: "direccion", sub: "juridico", view: "juridico" },
+    "difusion/eventos-noticias": { page: "difusion", sub: "eventos-noticias" },
+    "transparencia/datos-personales": { page: "transparencia", sub: "datos-personales", view: "datos-personales" },
+    "transparencia/datos-personales/avisos-integrales": { page: "transparencia", sub: "datos-personales", view: "avisos-integrales" },
+    "transparencia/transparencia-proactiva": { page: "transparencia", sub: "transparencia-proactiva", view: "transparencia-proactiva" },
+    "transparencia/denuncias-diot": { page: "transparencia", sub: "denuncias-diot", view: "denuncias-diot" },
+    "transparencia/formatos-solicitudes": { page: "transparencia", sub: "formatos-solicitudes", view: "formatos-solicitudes" }
   };
   const documentMatch = rawHash.match(/^quienes-somos\/documento\/(\d+)$/);
+  const diffusionPostMatch = rawHash.match(/^difusion\/publicacion\/([a-z0-9-]+)$/);
+  const diffusionDocumentMatch = rawHash === "difusion/documento/anexo-cedulas";
+  const transparencyDocumentMatch = rawHash.match(/^transparencia\/documento\/(saip-2026|sdap-2026)$/);
   const mapped = documentMatch
     ? { page: "quienes-somos", sub: "manuales", view: "documento-completo" }
-    : hashMap[rawHash];
+    : diffusionPostMatch
+      ? { page: "difusion", sub: "eventos-noticias", view: "publication-detail" }
+      : diffusionDocumentMatch
+        ? { page: "difusion", sub: "eventos-noticias", view: "pdf-detail" }
+        : transparencyDocumentMatch
+          ? { page: "transparencia", sub: "formatos-solicitudes", view: `documento-${transparencyDocumentMatch[1]}` }
+      : hashMap[rawHash];
   const page = mapped ? mapped.page : rawHash;
   const sub = mapped ? mapped.sub : null;
   const view = mapped ? mapped.view || mapped.sub : null;
@@ -79,8 +94,16 @@ function setActivePage() {
     const pageEl = $("#page-direccion");
     if (pageEl) pageEl.dataset.view = view || "all";
   }
+  if (valid === "difusion") {
+    const pageEl = $("#page-difusion");
+    if (pageEl) pageEl.dataset.view = view || "all";
+  }
   if (valid === "quienes-somos") {
     const pageEl = $("#page-quienes-somos");
+    if (pageEl) pageEl.dataset.view = view || "all";
+  }
+  if (valid === "transparencia") {
+    const pageEl = $("#page-transparencia");
     if (pageEl) pageEl.dataset.view = view || "all";
   }
   $("#sidebar").classList.remove("open");
