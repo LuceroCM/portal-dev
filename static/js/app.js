@@ -63,10 +63,21 @@ function showToast(message) {
 }
 
 function setActivePage() {
-  const page = (location.hash || "#inicio").slice(1);
-  const valid = ["inicio", "direccion", "planteles", "oferta", "genero", "difusion", "transparencia"].includes(page)
+  const rawHash = (location.hash || "#inicio").slice(1);
+  const page = rawHash.split("/")[0];
+  const valid = [
+    "inicio",
+    "quienes-somos",
+    "direccion",
+    "planteles",
+    "oferta",
+    "genero",
+    "difusion",
+    "transparencia"
+  ].includes(page)
     ? page
     : "inicio";
+
   $$(".page").forEach(el => el.classList.toggle("active", el.id === `page-${valid}`));
   $$("[data-page]").forEach(el => el.classList.toggle("active", el.dataset.page === valid));
   $("#sidebar")?.classList.remove("open");
@@ -103,7 +114,7 @@ $("#headerSearch")?.addEventListener("click", () => {
 document.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
-    const current = (location.hash || "#inicio").slice(1);
+    const current = (location.hash || "#inicio").slice(1).split("/")[0];
     (current === "oferta"
       ? ($("#schoolsPanel")?.hidden ? $("#careerSearch") : $("#schoolSearch"))
       : current === "planteles"
