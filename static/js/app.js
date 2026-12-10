@@ -28,18 +28,39 @@ async function getJSON(url) {
   if (!response.ok) throw new Error("No fue posible consultar el servidor.");
   return response.json();
 }
+window.PortalDET = {
+  state,
+  utils: { escapeHTML, formatSiteLabel, normalize, getJSON }
+};
 function setActivePage() {
   const rawHash = (location.hash || "#inicio").slice(1);
   const hashMap = {
     "planteles-lista": { page: "planteles", sub: "planteles" },
     ubicaciones: { page: "planteles", sub: "ubicaciones" },
     "oferta-escuelas": { page: "oferta", sub: "escuelas" },
-    "oferta-carreras": { page: "oferta", sub: "carreras" }
+    "oferta-carreras": { page: "oferta", sub: "carreras" },
+    "quienes-somos/mision": { page: "quienes-somos", sub: "mision", view: "mision-completa" },
+    "quienes-somos/mision-completa": { page: "quienes-somos", sub: "mision", view: "mision-completa" },
+    "quienes-somos/vision": { page: "quienes-somos", sub: "vision", view: "vision-completa" },
+    "quienes-somos/vision-completa": { page: "quienes-somos", sub: "vision", view: "vision-completa" },
+    "quienes-somos/historia": { page: "quienes-somos", sub: "historia", view: "historia-completa" },
+    "quienes-somos/historia-completa": { page: "quienes-somos", sub: "historia", view: "historia-completa" },
+    "quienes-somos/manuales": { page: "quienes-somos", sub: "manuales", view: "manuales-completos" },
+    "quienes-somos/manuales-completos": { page: "quienes-somos", sub: "manuales", view: "manuales-completos" },
+    "direccion/academico": { page: "direccion", sub: "academico", view: "academico" },
+    "direccion/planeacion": { page: "direccion", sub: "planeacion", view: "planeacion" },
+    "direccion/vinculacion": { page: "direccion", sub: "vinculacion", view: "vinculacion" },
+    "direccion/administrativo": { page: "direccion", sub: "administrativo", view: "administrativo" },
+    "direccion/juridico": { page: "direccion", sub: "juridico", view: "juridico" }
   };
-  const mapped = hashMap[rawHash];
+  const documentMatch = rawHash.match(/^quienes-somos\/documento\/(\d+)$/);
+  const mapped = documentMatch
+    ? { page: "quienes-somos", sub: "manuales", view: "documento-completo" }
+    : hashMap[rawHash];
   const page = mapped ? mapped.page : rawHash;
   const sub = mapped ? mapped.sub : null;
-  const valid = ["inicio","direccion","planteles","oferta","genero","difusion","transparencia"].includes(page) ? page : "inicio";
+  const view = mapped ? mapped.view || mapped.sub : null;
+  const valid = ["inicio","direccion","quienes-somos","planteles","oferta","genero","difusion","transparencia"].includes(page) ? page : "inicio";
   $$(".page").forEach(el => el.classList.toggle("active", el.id === `page-${valid}`));
   $$("[data-page]:not(.sub-nav-link)").forEach(el => el.classList.toggle("active", el.dataset.page === valid));
   $$(".nav-group").forEach(group => {
@@ -53,6 +74,14 @@ function setActivePage() {
   if (valid === "planteles") {
     const pageEl = $("#page-planteles");
     if (pageEl) pageEl.dataset.view = sub || "all";
+  }
+  if (valid === "direccion") {
+    const pageEl = $("#page-direccion");
+    if (pageEl) pageEl.dataset.view = view || "all";
+  }
+  if (valid === "quienes-somos") {
+    const pageEl = $("#page-quienes-somos");
+    if (pageEl) pageEl.dataset.view = view || "all";
   }
   $("#sidebar").classList.remove("open");
 }
