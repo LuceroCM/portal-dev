@@ -1,0 +1,36 @@
+<section class="page" id="page-oferta">
+  <div class="breadcrumb">GOBIERNO DEL ESTADO DE VERACRUZ <span>/</span> OFERTA EDUCATIVA</div>
+  <div class="page-heading">
+    <div><p class="eyebrow">CATÁLOGO ACADÉMICO DET</p><h1>Oferta educativa</h1>
+    <p class="lead">Explora primero las escuelas de la red y después consulta las carreras vinculadas a cada plantel.</p></div>
+    <div class="heading-mark">02 <span>/ ESCUELAS Y CARRERAS</span></div>
+  </div>
+  <div class="offer-switcher" role="tablist" aria-label="Apartados de oferta educativa">
+    <button class="offer-tab active" id="schoolsTab" role="tab" aria-selected="true" aria-controls="schoolsPanel" tabindex="0" data-offer-tab="schools"><span>01</span> Escuelas <b id="schoolTabCount">26</b></button>
+    <button class="offer-tab" id="careersTab" role="tab" aria-selected="false" aria-controls="careersPanel" tabindex="-1" data-offer-tab="careers"><span>02</span> Carreras <b id="careerTabCount">308</b></button>
+  </div>
+  <section class="offer-panel" id="schoolsPanel" role="tabpanel" aria-labelledby="schoolsTab">
+    <div class="section-title offer-section-title"><div><p class="eyebrow">RED DE EDUCACIÓN TECNOLÓGICA</p><h2>Escuelas</h2></div><span class="result-count" id="schoolCount">Cargando...</span></div>
+    <div class="offer-search school-search">
+      <label class="search-box"><span>⌕</span><input id="schoolSearch" type="search" placeholder="Buscar escuela o municipio..." autocomplete="off"></label>
+      <label class="select-box"><span>Tipo</span><select id="schoolType"><option value="">Todos los tipos</option><option>Instituto Tecnológico Superior</option><option>Universidad Tecnológica</option><option>Universidad Politécnica</option></select></label>
+    </div>
+    <div class="schools-layout">
+      <div id="schoolList" class="school-grid"><div class="loading">Cargando escuelas...</div></div>
+      <aside class="school-detail" id="schoolDetail" aria-live="polite"><div class="school-detail-empty"><span>ELIGE UNA ESCUELA</span><h3>Consulta su información</h3><p>Selecciona una tarjeta para ver su ubicación y las carreras asociadas en el catálogo.</p></div></aside>
+    </div>
+  </section>
+  <section class="offer-panel" id="careersPanel" role="tabpanel" aria-labelledby="careersTab" hidden>
+    <div class="offer-search career-search">
+      <label class="search-box"><span>⌕</span><input id="careerSearch" type="search" placeholder="Buscar carrera por nombre..." autocomplete="off"></label>
+      <label class="select-box"><span>Escuela</span><select id="careerPlantel"><option value="">Todas las escuelas</option></select></label>
+      <label class="select-box"><span>Modalidad</span><select id="careerModality"><option value="">Todas las modalidades</option></select></label>
+    </div>
+    <div class="quick-topics">
+      <span>ÁREAS DE INTERÉS</span><button class="topic-chip" data-query="Tecnologías">Tecnología</button><button class="topic-chip" data-query="Ingeniería">Ingeniería</button><button class="topic-chip" data-query="Administración">Negocios</button>
+    </div>
+    <div class="section-title"><div><p class="eyebrow">CATÁLOGO ACADÉMICO</p><h2>Carreras</h2></div><span class="result-count" id="careerCount">Cargando...</span></div>
+    <div id="careerList" class="career-grid"><div class="loading">Cargando carreras...</div></div>
+    <div class="info-banner"><div class="banner-icon">i</div><div><b>Modalidades</b><p>El archivo recibido no especifica modalidades. Se muestran como pendientes de confirmación; no se asignaron modalidades por escuela.</p></div></div>
+  </section>
+</section>

@@ -1,0 +1,32 @@
+<section class="page" id="page-planteles">
+  <div class="breadcrumb">GOBIERNO DEL ESTADO DE VERACRUZ <span>/</span> PLANTELES</div>
+  <div class="page-heading">
+    <div><p class="eyebrow">RED ESTATAL DE EDUCACIÓN TECNOLÓGICA</p><h1>Planteles</h1>
+    <p class="lead">Conoce las instituciones que forman parte de la educación tecnológica en Veracruz.</p></div>
+    <div class="heading-mark">01 <span>/ UBICACIONES</span></div>
+  </div>
+  <div class="search-panel plantel-toolbar">
+    <label class="search-box"><span>⌕</span><input id="plantelSearch" type="search" placeholder="Buscar por institución o municipio..." autocomplete="off"><kbd>Ctrl K</kbd></label>
+    <label class="plantel-filter"><span>Tipo de institución</span><select id="plantelType"><option value="">Todos los tipos</option><option>Instituto Tecnológico Superior</option><option>Universidad Tecnológica</option><option>Universidad Politécnica</option></select></label>
+  </div>
+  <div class="section-title"><div><p class="eyebrow">RED DET VERACRUZ</p><h2>Planteles en el estado</h2></div><span class="result-count" id="plantelCount">Cargando...</span></div>
+  <div class="directory-layout">
+    <div class="map-card">
+      <div class="map-head"><div><span class="eyebrow">UBICACIONES</span><h2>Planteles en Veracruz</h2></div><span class="map-total" id="mapCount">26 puntos</span></div>
+      <div class="veracruz-map">
+        <svg id="plantelMap" viewBox="49.1 -2 861.79 964" role="img" aria-label="Mapa geográfico del estado de Veracruz con límites municipales y marcadores de planteles">
+          <image href="{{ url_for('static', filename='maps/veracruz.svg', v='veracruz-1') }}" x="49.1" y="-2" width="861.79" height="964"/>
+          <g id="plantelMapMarkers"></g>
+        </svg>
+        <div class="map-compass" aria-hidden="true">N<span>↑</span></div>
+      </div>
+      <div class="map-footer"><span class="map-legend"><i></i> <b id="mapLegendCount">26</b> ubicaciones</span><a class="map-link" href="https://maps.app.goo.gl/VXMfiVGXMntNi5me8" target="_blank" rel="noopener">Abrir mapa compartido ↗</a></div>
+      <p class="map-caption">Contorno y divisiones municipales: <a href="https://amcharts.com/svg-maps/veracruz-municipalities/" target="_blank" rel="noopener">amCharts · CC BY 4.0</a>. Marcadores por municipio; consulta los puntos originales en el <a href="https://maps.app.goo.gl/VXMfiVGXMntNi5me8" target="_blank" rel="noopener">mapa compartido</a>.</p>
+    </div>
+    <div class="directory-results">
+      <div class="directory-list-head"><div><span class="eyebrow">RED DE PLANTELES</span><h2>Instituciones</h2></div><span class="list-hint">Selecciona un punto del mapa</span></div>
+      <div id="plantelList" class="plantel-list"><div class="loading">Cargando planteles...</div></div>
+    </div>
+  </div>
+  <div class="info-banner"><div class="banner-icon">i</div><div><b>¿No encuentras un plantel?</b><p>Prueba con el nombre del municipio o elimina los filtros para consultar todas las instituciones.</p></div></div>
+</section>
