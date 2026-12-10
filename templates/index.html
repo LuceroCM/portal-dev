@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-  <head>
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#691c32">
@@ -8,119 +8,203 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/Secciones/Inicio.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/Secciones/Quienes_Somos.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/Secciones/Direccion.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/Secciones/Planteles.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/Secciones/Oferta_Educativa.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/Secciones/Unidad_Genero.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v='oferta-footer-sticky-3') }}">
 </head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#inicio" aria-label="Portal DET Veracruz, inicio">
+      <span class="brand-seal">DET</span>
+      <span><b>VERACRUZ</b><small>Educación Tecnológica</small><small>Dirección estatal</small></span>
+    </a>
+    <div class="gold-rule"></div>
+    <p class="side-label">MENÚ GENERAL</p>
+    <nav class="side-nav" aria-label="Navegación principal">
+      <a class="nav-link side-current" href="#" aria-disabled="true" tabindex="-1"><span>›</span> Quiénes somos</a>
+      <a class="nav-link" href="#" aria-disabled="true" tabindex="-1"><span>›</span> Directorio</a>
+      <a class="nav-link" href="#planteles" data-page="planteles"><span>▦</span> Planteles</a>
+      <a class="nav-link" href="#oferta" data-page="oferta"><span>▤</span> Oferta educativa</a>
+      <a class="nav-link" href="#" aria-disabled="true" tabindex="-1"><span>›</span> Difusión</a>
+      <a class="nav-link" href="#" aria-disabled="true" tabindex="-1"><span>▤</span> Transparencia</a>
+      <a class="nav-link" href="#genero" data-page="genero"><span>✳</span> Unidad de Género</a>
+    </nav>
+    <div class="sidebar-help"><b>¿Necesitas orientación?</b><span>Consulta preguntas frecuentes</span></div>
+    <div class="sidebar-bottom">Dirección de Educación Tecnológica<br>del Estado de Veracruz</div>
+  </aside>
 
-  <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#inicio" aria-label="Portal DET Veracruz, inicio">
-        <span class="brand-seal">DET</span>
-        <span><b>VERACRUZ</b><small>Educación Tecnológica</small><small>Dirección estatal</small></span>
-      </a>
-      <div class="gold-rule"></div>
-      <p class="side-label">MENÚ GENERAL</p>
-      <nav class="side-nav" aria-label="Navegación principal">
-
-        <!-- Quienes Somos -->
-        <div class="nav-group" id="qsNavGroup">
-          <a class="nav-link" href="#quienes-somos" data-page="quienes-somos"><span>›</span> Quiénes somos</a>
-          <div class="sub-nav" id="qsSubNav" aria-label="Subsecciones de Quiénes somos">
-            <a class="sub-link" href="#quienes-somos" data-qs-anchor="qs-mision"><b>Misión</b><small>Nuestro propósito</small></a>
-            <a class="sub-link" href="#quienes-somos" data-qs-anchor="qs-vision"><b>Visión</b><small>Hacia dónde vamos</small></a>
-            <a class="sub-link" href="#quienes-somos" data-qs-anchor="qs-historia"><b>Historia</b><small>Inicios</small></a>
-            <a class="sub-link" href="#quienes-somos" data-qs-anchor="qs-manuales"><b>Manuales y normativas</b><small>Documentos y descargas</small></a>
-          </div>
-        </div>
-
-        <!-- Directorio -->
-        <a class="nav-link" href="#" aria-disabled="true" tabindex="-1"><span>›</span> Directorio</a>
-
-        <!-- Planteles -->
-        <a class="nav-link" href="#planteles" data-page="planteles"><span>▦</span> Planteles</a>
-
-        <!-- Oferta Educativa -->
-        <a class="nav-link" href="#oferta" data-page="oferta"><span>▤</span> Oferta educativa</a>
-
-        <!-- Difusión -->
-        <a class="nav-link" href="#difusion" data-page="difusion"><span>›</span> Difusión</a>
-
-        <!-- Transparencia -->
-        <a class="nav-link" href="#transparencia" data-page="transparencia"><span>▤</span> Transparencia</a>
-
-        <!-- Unidad de Género -->
-        <a class="nav-link" href="#genero" data-page="genero"><span>✳</span> Unidad de Género</a>
-      </nav>
-      <div class="sidebar-help"><b>¿Necesitas orientación?</b><span>Consulta preguntas frecuentes</span></div>
-      <div class="sidebar-bottom">Dirección de Educación Tecnológica<br>del Estado de Veracruz</div>
-    </aside>
-
-
-    <main class="main">
-      <header class="topbar">
-        <div class="institution-strip">Dirección de Educación Tecnológica del Estado de Veracruz</div>
-        <div class="topbar-main">
-          <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
-          <a class="institution-logo-link" href="#inicio" aria-label="Gobierno de Veracruz, Educación Tecnológica">
-            <img class="institution-logo" src="{{ url_for('static', filename='img/identidad-veracruz-det.png') }}" alt="Gobierno del Estado de Veracruz, SEV, SEMSyS y Dirección de Educación Tecnológica">
-          </a>
-          <div class="topbar-spacer"></div>
-          <div class="social-links" aria-label="Redes sociales">
-            <a href="#redes" aria-label="Facebook">f</a>
-            <a href="#redes" aria-label="X">♥</a>
-            <a href="#redes" aria-label="Instagram">◎</a>
-            <button id="headerSearch" aria-label="Ir a buscar">⌕</button>
-          </div>
-        </div>
-
-        <nav class="horizontal-nav" aria-label="Secciones">
-          <a href="#inicio" data-page="inicio">INICIO</a>
-          <a href="#direccion" data-page="direccion">DIRECCIÓN</a>
-          <a href="#quienes-somos" data-page="quienes-somos">¿QUIÉNES SOMOS?</a>
-          <a href="#planteles" data-page="planteles">PLANTELES</a>
-          <a href="#oferta" data-page="oferta">OFERTA EDUCATIVA</a>
-          <a href="#difusion" data-page="difusion">DIFUSIÓN</a>
-          <a href="#transparencia" data-page="transparencia">TRANSparencia</a>
-          <a href="#genero" data-page="genero">UNIDAD DE GÉNERO</a>
-        </nav>
-      </header>
-
-      {% include "Secciones/Inicio.html" %}
-      {% include "Secciones/Quienes_Somos.html" %}
-      {% include "Secciones/Direccion.html" %}
-      {% include "Secciones/Planteles.html" %}
-      {% include "Secciones/Oferta_Educativa.html" %}
-      {% include "Secciones/Difusion.html" %}
-      {% include "Secciones/Transparencia.html" %}
-      {% include "Secciones/Unidad_Genero.html" %}
-
-      <div class="logo-footer">
-        <img src="{{ url_for('static', filename='img/identidad-veracruz-det.png') }}" alt="Gobierno del Estado de Veracruz, SEV, SEMSyS y DET">
+  <main class="main">
+    <header class="topbar" id="top">
+      <div class="institution-strip">Dirección de Educación Tecnológica del Estado de Veracruz</div>
+      <div class="topbar-main">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        <a class="institution-logo-link" href="#inicio" aria-label="Gobierno de Veracruz, Educación Tecnológica"><img class="institution-logo" src="{{ url_for('static', filename='img/identidad-veracruz-det.png') }}" alt="Gobierno del Estado de Veracruz, SEV, SEMSyS y Dirección de Educación Tecnológica"></a>
+        <div class="topbar-spacer"></div>
+        <div class="social-links" aria-label="Redes sociales"><a href="#redes" aria-label="Facebook">f</a><a href="#redes" aria-label="X">♥</a><a href="#redes" aria-label="Instagram">◎</a><button id="headerSearch" aria-label="Ir a buscar">⌕</button></div>
       </div>
-    </main>
-  </div>
+      <nav class="horizontal-nav" aria-label="Secciones">
+        <a href="#inicio" data-page="inicio">INICIO</a>
+        <a href="#direccion" data-page="direccion">DIRECCIÓN</a>
+        <a href="#planteles" data-page="planteles">PLANTELES</a>
+        <a href="#oferta" data-page="oferta">OFERTA EDUCATIVA</a>
+        <a href="#" class="nav-disabled" aria-disabled="true" tabindex="-1">DIFUSIÓN</a>
+      </nav>
+    </header>
 
-  <div class="modal-backdrop" id="modal" aria-hidden="true">
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalClose" aria-label="Cerrar">×</button>
-      <p class="eyebrow">DET VERACRUZ</p>
-      <h2 id="modalTitle"></h2>
-      <div id="modalBody"></div>
+    <section class="page active" id="page-inicio">
+      <div class="home-carousel" aria-label="Noticias destacadas">
+        <div class="carousel-track" id="carouselTrack">
+          <article class="carousel-slide slide-cosmos"><div class="slide-network" aria-hidden="true">✳</div><div class="slide-copy"><span class="slide-kicker">TALENTO · CIENCIA · INNOVACIÓN</span><h1>El conocimiento<br>transforma nuestro futuro.</h1><p>La educación tecnológica de Veracruz impulsa nuevas ideas para resolver grandes retos.</p><a href="#oferta">Descubre tu próxima oportunidad <b>→</b></a></div><div class="slide-year">DET<br><small>VERACRUZ</small></div></article>
+          <article class="carousel-slide slide-campus"><div class="slide-network" aria-hidden="true">⌘</div><div class="slide-copy"><span class="slide-kicker">RED ESTATAL DE EDUCACIÓN TECNOLÓGICA</span><h1>Conoce nuestros<br>planteles.</h1><p>Encuentra una institución cerca de ti y explora su oferta académica.</p><a href="#planteles">Explorar directorio <b>→</b></a></div><div class="slide-year">30+<br><small>OPCIONES</small></div></article>
+          <article class="carousel-slide slide-community"><div class="slide-network" aria-hidden="true">✿</div><div class="slide-copy"><span class="slide-kicker">IGUALDAD · RESPETO · COMUNIDAD</span><h1>Espacios donde<br>todas las personas cuentan.</h1><p>Conoce las acciones de la Unidad de Género de la DET.</p><a href="#genero">Conocer la Unidad <b>→</b></a></div><div class="slide-year">IGUALDAD<br><small>Y RESPETO</small></div></article>
+        </div>
+        <div class="carousel-controls"><button id="prevSlide" aria-label="Diapositiva anterior">‹</button><div class="carousel-dots" id="carouselDots" aria-label="Seleccionar diapositiva"></div><button id="nextSlide" aria-label="Diapositiva siguiente">›</button></div>
+      </div>
+      <section class="home-section"><div class="home-section-heading"><h2>Noticias y eventos destacados</h2><a href="#difusion">VER TODAS <span>›</span></a></div><div class="section-rule"><i></i></div>
+        <div class="news-grid">
+          <article class="news-card"><div class="news-art art-gold"></div><span class="news-tag">UNIDAD DE GÉNERO</span><h3>Capacitación para enlaces de género</h3><p>Jornadas de formación y fortalecimiento institucional documentadas por la Unidad.</p><a href="#genero">Ver detalles</a></article>
+          <article class="news-card"><div class="news-art art-green"></div><span class="news-tag">FORMACIÓN</span><h3>Actividades de sensibilización</h3><p>Acciones para promover igualdad, respeto y espacios libres de violencia.</p><a href="#genero">Ver detalles</a></article>
+          <article class="news-card"><div class="news-art art-rose"></div><span class="news-tag">OFERTA EDUCATIVA</span><h3>Más de 300 programas académicos</h3><p>Consulta las carreras reportadas por los planteles en el catálogo DET.</p><a href="#oferta">Ver carreras</a></article>
+          <article class="news-card"><div class="news-art art-blue"></div><span class="news-tag">ORGANIZACIÓN DET</span><h3>Conoce la Dirección</h3><p>Explora la estructura y las áreas de la Educación Tecnológica estatal.</p><a href="#direccion">Ver detalles</a></article>
+        </div>
+      </section>
+      <section class="home-section pride-section"><div class="home-section-heading"><h2>Orgullo tecnológico</h2><a href="#difusion">VER TODAS <span>›</span></a></div><div class="section-rule"><i></i></div>
+        <div class="pride-grid"><article><span>RED ESTATAL</span><h3>26 sedes con oferta académica</h3><p>El catálogo proporcionado reúne institutos tecnológicos, universidades tecnológicas y politécnicas.</p></article><article><span>POSGRADO</span><h3>Opciones de especialización</h3><p>El catálogo incluye programas de licenciatura, TSU, especialidad, maestría y doctorado.</p></article><article><span>IGUALDAD</span><h3>Comunidad educativa con perspectiva de género</h3><p>La Unidad documenta actividades de formación, acompañamiento y sensibilización.</p></article></div>
+      </section>
     </section>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
 
-  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/secciones/inicio.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/secciones/quienes-somos.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/secciones/planteles.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/secciones/oferta-educativa.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/secciones/unidades-genero.js') }}"></script>
-  </body>
+    <section class="page" id="page-difusion"><div class="breadcrumb">GOBIERNO DEL ESTADO DE VERACRUZ <span>/</span> DIFUSIÓN</div><div class="page-heading"><div><p class="eyebrow">ACTUALIDAD INSTITUCIONAL</p><h1>Difusión</h1><p class="lead">Noticias, eventos y logros de la comunidad tecnológica de Veracruz.</p></div></div><div class="resource-grid"><article class="resource-card"><span>UNIDAD DE GÉNERO</span><h3>Formación de enlaces de género</h3><p>Actividades de capacitación y acompañamiento para enlaces institucionales, documentadas en el informe de la Unidad.</p><a class="resource-link" href="#genero">Conocer las actividades ↗</a></article><article class="resource-card"><span>OFERTA EDUCATIVA</span><h3>Programas de la red estatal</h3><p>Consulta las opciones académicas de los planteles DET.</p><a class="resource-link" href="#oferta">Explorar el catálogo ↗</a></article><article class="resource-card"><span>ORGANIZACIÓN</span><h3>Manual específico de organización</h3><p>Documento de referencia organizacional DET, edición 2023.</p><a class="resource-link" href="/documentos/manual-organizacion-det-2023.pdf" target="_blank" rel="noopener">Abrir documento ↗</a></article></div></section>
+    <section class="page" id="page-transparencia"><div class="breadcrumb">GOBIERNO DEL ESTADO DE VERACRUZ <span>/</span> TRANSPARENCIA</div><div class="page-heading"><div><p class="eyebrow">INFORMACIÓN PÚBLICA</p><h1>Transparencia</h1><p class="lead">Accede a información institucional y a los canales oficiales de transparencia.</p></div></div><div class="info-banner"><div class="banner-icon">i</div><div><b>Portal de transparencia</b><p>Los enlaces y documentos oficiales se incorporarán en este espacio.</p></div></div></section>
+    <section class="page" id="page-direccion"><div class="breadcrumb">GOBIERNO DEL ESTADO DE VERACRUZ <span>/</span> DIRECCIÓN</div><div class="page-heading"><div><p class="eyebrow">ESTRUCTURA INSTITUCIONAL</p><h1>Dirección de Educación Tecnológica</h1><p class="lead">Conoce el propósito y las áreas que integran la DET de Veracruz.</p></div></div><div class="direction-intro"><span>EDUCACIÓN PÚBLICA · TECNOLÓGICA · ESTATAL</span><h2>Formación tecnológica para el desarrollo de Veracruz.</h2><p>La Dirección de Educación Tecnológica coordina servicios de educación superior tecnológica en el estado. Su Manual Específico de Organización describe antecedentes, marco jurídico, atribuciones, organigrama y perfiles de puesto.</p><small>Referencia: Manual Específico de Organización de la Dirección de Educación Tecnológica, junio de 2023.</small></div><div class="section-title"><div><p class="eyebrow">ÁREAS SEGÚN EL MANUAL</p><h2>Organización institucional</h2></div></div><div class="org-grid"><article><b>Dirección de Educación Tecnológica</b><span>Coordinación y conducción institucional</span></article><article><b>Departamento Académico</b><span>Atención y seguimiento académico</span></article><article><b>Oficina de Control Escolar</b><span>Servicios de control escolar</span></article><article><b>Oficina de Investigación y Posgrados</b><span>Investigación y estudios de posgrado</span></article><article><b>Departamento de Vinculación</b><span>Vinculación institucional</span></article><article><b>Departamento de Planeación</b><span>Planeación de Educación Tecnológica</span></article><article><b>Oficina de Planeación y Programación Educativa</b><span>Programación y planeación educativa</span></article><article><b>Oficina de Estadística, Seguimiento y Evaluación</b><span>Seguimiento y evaluación institucional</span></article></div><div class="info-banner"><div class="banner-icon">i</div><div><b>Documento de referencia</b><p>La estructura mostrada resume el índice del manual publicado en junio de 2023 y debe contrastarse con la organización vigente antes de su uso oficial.</p><a class="map-link" href="/documentos/manual-organizacion-det-2023.pdf" target="_blank" rel="noopener">Consultar manual de organización ↗</a></div></div></section>
+
+    <section class="page" id="page-planteles">
+      <div class="breadcrumb">GOBIERNO DEL ESTADO DE VERACRUZ <span>/</span> PLANTELES</div>
+      <div class="page-heading">
+        <div><p class="eyebrow">RED ESTATAL DE EDUCACIÓN TECNOLÓGICA</p><h1>Planteles</h1>
+        <p class="lead">Conoce las instituciones que forman parte de la educación tecnológica en Veracruz.</p></div>
+        <div class="heading-mark">01 <span>/ UBICACIONES</span></div>
+      </div>
+      <div class="search-panel plantel-toolbar">
+        <label class="search-box"><span>⌕</span><input id="plantelSearch" type="search" placeholder="Buscar por institución o municipio..." autocomplete="off"><kbd>Ctrl K</kbd></label>
+        <label class="plantel-filter"><span>Tipo de institución</span><select id="plantelType"><option value="">Todos los tipos</option><option>Instituto Tecnológico Superior</option><option>Universidad Tecnológica</option><option>Universidad Politécnica</option></select></label>
+      </div>
+      <div class="section-title"><div><p class="eyebrow">RED DET VERACRUZ</p><h2>Planteles en el estado</h2></div><span class="result-count" id="plantelCount">Cargando...</span></div>
+      <div class="directory-layout">
+        <div class="map-card">
+          <div class="map-head"><div><span class="eyebrow">UBICACIONES</span><h2>Planteles en Veracruz</h2></div><span class="map-total" id="mapCount">26 puntos</span></div>
+          <div class="veracruz-map">
+            <svg id="plantelMap" viewBox="49.1 -2 861.79 964" role="img" aria-label="Mapa geográfico del estado de Veracruz con límites municipales y marcadores de planteles">
+              <image href="{{ url_for('static', filename='maps/veracruz.svg', v='veracruz-1') }}" x="49.1" y="-2" width="861.79" height="964"/>
+              <g id="plantelMapMarkers"></g>
+            </svg>
+            <div class="map-compass" aria-hidden="true">N<span>↑</span></div>
+          </div>
+          <div class="map-footer"><span class="map-legend"><i></i> <b id="mapLegendCount">26</b> ubicaciones</span><a class="map-link" href="https://maps.app.goo.gl/VXMfiVGXMntNi5me8" target="_blank" rel="noopener">Abrir mapa compartido ↗</a></div>
+          <p class="map-caption">Contorno y divisiones municipales: <a href="https://amcharts.com/svg-maps/veracruz-municipalities/" target="_blank" rel="noopener">amCharts · CC BY 4.0</a>. Marcadores por municipio; consulta los puntos originales en el <a href="https://maps.app.goo.gl/VXMfiVGXMntNi5me8" target="_blank" rel="noopener">mapa compartido</a>.</p>
+        </div>
+        <div class="directory-results">
+          <div class="directory-list-head"><div><span class="eyebrow">RED DE PLANTELES</span><h2>Instituciones</h2></div><span class="list-hint">Selecciona un punto del mapa</span></div>
+          <div id="plantelList" class="plantel-list"><div class="loading">Cargando planteles...</div></div>
+        </div>
+      </div>
+      <div class="info-banner"><div class="banner-icon">i</div><div><b>¿No encuentras un plantel?</b><p>Prueba con el nombre del municipio o elimina los filtros para consultar todas las instituciones.</p></div></div>
+    </section>
+
+    <section class="page" id="page-oferta">
+      <div class="breadcrumb">GOBIERNO DEL ESTADO DE VERACRUZ <span>/</span> OFERTA EDUCATIVA</div>
+      <div class="page-heading">
+        <div><p class="eyebrow">CATÁLOGO ACADÉMICO DET</p><h1>Oferta educativa</h1>
+        <p class="lead">Explora primero las escuelas de la red y después consulta las carreras vinculadas a cada plantel.</p></div>
+        <div class="heading-mark">02 <span>/ ESCUELAS Y CARRERAS</span></div>
+      </div>
+      <div class="offer-switcher" role="tablist" aria-label="Apartados de oferta educativa">
+        <button class="offer-tab active" id="schoolsTab" role="tab" aria-selected="true" aria-controls="schoolsPanel" tabindex="0" data-offer-tab="schools"><span>01</span> Escuelas <b id="schoolTabCount">26</b></button>
+        <button class="offer-tab" id="careersTab" role="tab" aria-selected="false" aria-controls="careersPanel" tabindex="-1" data-offer-tab="careers"><span>02</span> Carreras <b id="careerTabCount">308</b></button>
+      </div>
+      <section class="offer-panel" id="schoolsPanel" role="tabpanel" aria-labelledby="schoolsTab">
+        <div class="section-title offer-section-title"><div><p class="eyebrow">RED DE EDUCACIÓN TECNOLÓGICA</p><h2>Escuelas</h2></div><span class="result-count" id="schoolCount">Cargando...</span></div>
+        <div class="offer-search school-search">
+          <label class="search-box"><span>⌕</span><input id="schoolSearch" type="search" placeholder="Buscar escuela o municipio..." autocomplete="off"></label>
+          <label class="select-box"><span>Tipo</span><select id="schoolType"><option value="">Todos los tipos</option><option>Instituto Tecnológico Superior</option><option>Universidad Tecnológica</option><option>Universidad Politécnica</option></select></label>
+        </div>
+        <div class="schools-layout">
+          <div id="schoolList" class="school-grid"><div class="loading">Cargando escuelas...</div></div>
+          <aside class="school-detail" id="schoolDetail" aria-live="polite"><div class="school-detail-empty"><span>ELIGE UNA ESCUELA</span><h3>Consulta su información</h3><p>Selecciona una tarjeta para ver su ubicación y las carreras asociadas en el catálogo.</p></div></aside>
+        </div>
+      </section>
+      <section class="offer-panel" id="careersPanel" role="tabpanel" aria-labelledby="careersTab" hidden>
+        <div class="offer-search career-search">
+          <label class="search-box"><span>⌕</span><input id="careerSearch" type="search" placeholder="Buscar carrera por nombre..." autocomplete="off"></label>
+          <label class="select-box"><span>Escuela</span><select id="careerPlantel"><option value="">Todas las escuelas</option></select></label>
+          <label class="select-box"><span>Modalidad</span><select id="careerModality"><option value="">Todas las modalidades</option></select></label>
+        </div>
+        <div class="quick-topics">
+          <span>ÁREAS DE INTERÉS</span><button class="topic-chip" data-query="Tecnologías">Tecnología</button><button class="topic-chip" data-query="Ingeniería">Ingeniería</button><button class="topic-chip" data-query="Administración">Negocios</button>
+        </div>
+        <div class="section-title"><div><p class="eyebrow">CATÁLOGO ACADÉMICO</p><h2>Carreras</h2></div><span class="result-count" id="careerCount">Cargando...</span></div>
+        <div id="careerList" class="career-grid"><div class="loading">Cargando carreras...</div></div>
+        <div class="info-banner"><div class="banner-icon">i</div><div><b>Modalidades</b><p>El archivo recibido no especifica modalidades. Se muestran como pendientes de confirmación; no se asignaron modalidades por escuela.</p></div></div>
+      </section>
+    </section>
+
+    <section class="page" id="page-genero">
+      <div class="breadcrumb">GOBIERNO DEL ESTADO DE VERACRUZ <span>/</span> UNIDAD DE GÉNERO</div>
+      <div class="page-heading">
+        <div><p class="eyebrow">IGUALDAD · RESPETO · NO DISCRIMINACIÓN</p><h1>Unidad de Género</h1>
+        <p class="lead">Promovemos espacios educativos y laborales seguros, incluyentes y libres de violencia.</p></div>
+        <div class="heading-mark">03 <span>/ COMUNIDAD</span></div>
+      </div>
+      <div class="gender-hero">
+        <div class="gender-hero-copy"><p class="eyebrow light">DIRECCIÓN DE EDUCACIÓN TECNOLÓGICA</p><h2>Una comunidad donde todas las personas cuentan.</h2><p>Conoce las acciones de prevención, orientación y formación para fortalecer la igualdad sustantiva.</p><a class="button button-light" href="#gender-actions">Conocer nuestras acciones <span>↗</span></a></div>
+        <div class="gender-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="gender-symbol">♀<span>♂</span></div><div class="art-caption">IGUALDAD<br>Y RESPETO</div></div>
+      </div>
+      <div class="section-title" id="gender-actions"><div><p class="eyebrow">¿QUÉ HACEMOS?</p><h2>Acciones de la Unidad</h2></div><span class="result-count">LÍNEAS DE TRABAJO</span></div>
+      <div class="action-grid">
+        <article class="action-card"><span class="action-number">01</span><div class="action-icon">◎</div><h3>Prevención y sensibilización</h3><p>Impulsamos actividades para reconocer, prevenir y erradicar la violencia y la discriminación.</p><button class="text-action" data-modal="prevencion">Conocer más ↗</button></article>
+        <article class="action-card"><span class="action-number">02</span><div class="action-icon">♡</div><h3>Orientación y canalización</h3><p>Brindamos información sobre las rutas institucionales de atención y acompañamiento.</p><button class="text-action" data-modal="orientacion">Conocer más ↗</button></article>
+        <article class="action-card"><span class="action-number">03</span><div class="action-icon">✳</div><h3>Formación y cultura institucional</h3><p>Promovemos la igualdad de oportunidades y una cultura de respeto en la comunidad.</p><button class="text-action" data-modal="formacion">Conocer más ↗</button></article>
+      </div>
+      <div class="section-title resource-heading"><div><p class="eyebrow">CONSULTA LOS RECURSOS</p><h2>Materiales y recursos</h2></div></div>
+      <div class="resource-grid">
+        <article class="resource-card"><span>DOCUMENTOS</span><h3>Protocolos y lineamientos</h3><p>Consulta los documentos institucionales aplicables.</p><button data-modal="protocolos" class="resource-link">Ver información ↗</button></article>
+        <article class="resource-card"><span>MATERIAL INFORMATIVO</span><h3>Guías de sensibilización</h3><p>Material para promover espacios igualitarios.</p><button data-modal="guias" class="resource-link">Ver información ↗</button></article>
+        <article class="resource-card"><span>PARTICIPACIÓN</span><h3>Campañas institucionales</h3><p>Conoce iniciativas para una comunidad respetuosa.</p><button data-modal="campanas" class="resource-link">Ver información ↗</button></article>
+      </div>
+      <div class="contact-band"><div><p class="eyebrow">¿NECESITAS ORIENTACIÓN?</p><b>Consulta los canales institucionales de atención y orientación.</b></div><button class="button button-primary" data-modal="contacto">Consultar directorio <span>→</span></button></div>
+      <p class="disclaimer">Este apartado es una interfaz demostrativa. Los protocolos, contactos y rutas oficiales deberán incorporarse y validarse con la Unidad de Género correspondiente.</p>
+      <div class="gender-source"><span>DOCUMENTO DE REFERENCIA</span><p>El informe de actividades de la Unidad de Género DET incluye evidencia de jornadas de capacitación para enlaces de género, talleres y acciones de sensibilización en los planteles.</p><a href="/documentos/actividades-unidad-genero-det.pdf" target="_blank" rel="noopener">Consultar informe de actividades ↗</a></div>
+    </section>
+    <footer class="site-footer" id="portal-footer">
+      <div class="footer-column footer-location">
+        <h2>UBICACIÓN</h2>
+        <div class="footer-location-body">
+          <div class="footer-location-info">
+            <p>Todos los derechos reservados © 2019</p>
+            <address>Tel. 01 (228) 815 5989 – 842 6470<br>Calle Manuel R. Gutiérrez No. 12<br>Col. Del Maestro<br>Xalapa, Veracruz, México.</address>
+          </div>
+          <iframe title="Mapa de ubicación de la Dirección de Educación Tecnológica en Xalapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Calle%20Manuel%20R.%20Guti%C3%A9rrez%2012%2C%20Col.%20Del%20Maestro%2C%20Xalapa%2C%20Veracruz&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+      </div>
+      <div class="footer-column footer-social">
+        <div class="footer-social-links" aria-label="Redes sociales"><span aria-label="Facebook" title="Facebook">f</span><span aria-label="X" title="X">𝕏</span><span aria-label="Instagram" title="Instagram">◎</span></div>
+        <p>Dirección de Educación Tecnológica del Estado de Veracruz</p>
+        <strong>478610 <span>visitas</span></strong>
+      </div>
+      <div class="footer-column footer-recommendations">
+        <h2>TE RECOMENDAMOS</h2>
+        <nav class="footer-recommendations-space" aria-label="Enlaces recomendados"></nav>
+      </div>
+      <a class="back-to-top" href="#top" aria-label="Volver al inicio de la página">⌃</a>
+    </footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modal" aria-hidden="true">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Cerrar">×</button>
+    <p class="eyebrow">UNIDAD DE GÉNERO · DET VERACRUZ</p><h2 id="modalTitle"></h2><div id="modalBody"></div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="{{ url_for('static', filename='js/app.js', v='oferta-footer-sticky-3') }}"></script>
+</body>
 </html>
