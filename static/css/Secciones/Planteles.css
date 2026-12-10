@@ -1,0 +1,252 @@
+.search-panel {
+  padding: 17px 19px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+  margin-bottom: 30px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f7f8f9;
+  border: 1px solid #e9edef;
+  padding: 0 14px;
+  height: 48px;
+  border-radius: 6px;
+}
+
+.search-box > span {
+  font-size: 25px;
+  color: var(--gold);
+}
+
+.search-box input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.search-box kbd {
+  font-size: 9px;
+  color: #8a969d;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+
+.search-hint {
+  display: block;
+  color: #929da3;
+  font-size: 9px;
+  margin: 10px 0 0 3px;
+}
+
+.directory-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, .8fr) minmax(400px, 1.7fr);
+  gap: 18px;
+}
+
+.map-card,
+.directory-results {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.map-card {
+  padding: 17px 18px;
+  min-height: 400px;
+  background: linear-gradient(160deg, #fff, #f8f8f5);
+}
+
+.map-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.live-dot {
+  font-size: 8px;
+  color: var(--gold);
+}
+
+.veracruz-map {
+  height: 300px;
+  display: grid;
+  place-items: center;
+}
+
+.veracruz-map svg {
+  height: 100%;
+  max-width: 100%;
+}
+
+.state-shape {
+  fill: #eadfe1;
+  stroke: #c7a9af;
+  stroke-width: 2;
+}
+
+.veracruz-map circle {
+  fill: var(--wine);
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.veracruz-map text {
+  font: 9px Montserrat;
+  fill: #6d4b54;
+}
+
+.map-caption {
+  font-size: 9px;
+  line-height: 1.5;
+  color: #8b969d;
+}
+
+.map-legend {
+  font-size: 9px;
+  color: #657078;
+  margin-top: 12px;
+}
+
+.map-legend i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--wine);
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.directory-results {
+  padding: 15px;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.filter-row label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #69757d;
+}
+
+.filter-row select {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 10px;
+  color: var(--ink);
+  max-width: 100%;
+}
+
+.plantel-list {
+  display: grid;
+}
+
+.plantel-item {
+  padding: 15px 2px;
+  border-bottom: 1px solid #edf0f1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.plantel-item:last-child {
+  border-bottom: 0;
+}
+
+.plantel-badge {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  background: #f5ecee;
+  color: var(--wine);
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.plantel-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.plantel-info h3 {
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 0 0 5px;
+  color: #34424a;
+}
+
+.plantel-info p {
+  font-size: 9px;
+  color: #8a969d;
+  margin: 0;
+}
+
+.plantel-type {
+  font-size: 8px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+
+.arrow-link {
+  border: 0;
+  background: none;
+  color: var(--wine);
+  font-size: 19px;
+  cursor: pointer;
+}
+
+@media (max-width: 1050px) {
+  .directory-layout {
+    grid-template-columns: 1fr;
+  }
+  .map-card {
+    min-height: 260px;
+  }
+  .veracruz-map {
+    height: 180px;
+  }
+}
+
+@media (max-width: 760px) {
+  .directory-layout {
+    grid-template-columns: 1fr;
+  }
+  .filter-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .filter-row select {
+    width: 100%;
+  }
+}

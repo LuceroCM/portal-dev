@@ -1,6 +1,8 @@
-from flask import Flask, jsonify, render_template, request
-from data import PLANTELES, PROGRAMAS
+#from flask import Flask, jsonify, render_template, request
+#from data import PLANTELES, PROGRAMAS
 
+from flask import Flask, jsonify, render_template, request, send_from_directory
+from data import PLANTELES, PROGRAMAS, QUIENES_SOMOS
 app = Flask(__name__)
 
 @app.get("/")
@@ -32,6 +34,14 @@ def oferta():
 @app.get("/api/health")
 def health():
     return jsonify({"status": "ok", "message": "Portal DET Veracruz en funcionamiento"})
+
+@app.get("/api/quienes-somos")
+def quienes_somos():
+    return jsonify(QUIENES_SOMOS)
+
+@app.get("/documentos/<path:filename>")
+def servir_documento(filename):
+    return send_from_directory("documentos", filename, as_attachment=False)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5001)

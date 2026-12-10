@@ -1,0 +1,53 @@
+<section class="page" id="page-planteles">
+  <div class="breadcrumb">GOBIERNO DEL ESTADO DE VERACRUZ <span>/</span> PLANTELES</div>
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">RED ESTATAL DE EDUCACIÓN TECNOLÓGICA</p>
+      <h1>Planteles</h1>
+      <p class="lead">Conoce las instituciones que forman parte de la educación tecnológica en Veracruz.</p>
+    </div>
+    <div class="heading-mark">01 <span>/ DIRECTORIO</span></div>
+  </div>
+  <div class="search-panel">
+    <label class="search-box">
+      <span>⌕</span>
+      <input id="plantelSearch" type="search" placeholder="Buscar plantel por nombre o municipio..." autocomplete="off">
+      <kbd>Ctrl K</kbd>
+    </label>
+    <span class="search-hint">Escribe el nombre de una institución o municipio.</span>
+  </div>
+  <div class="section-title">
+    <div><p class="eyebrow">DIRECTORIO ESTATAL</p><h2>Planteles en el estado</h2></div>
+    <span class="result-count" id="plantelCount">Cargando...</span>
+  </div>
+  <div class="directory-layout">
+    <div class="map-card">
+      <div class="map-head"><span>VERACRUZ</span><span class="live-dot">DIRECTORIO</span></div>
+      <div class="veracruz-map" aria-label="Ilustración esquemática del estado de Veracruz">
+        <svg viewBox="0 0 300 390" role="img" aria-label="Mapa esquemático de Veracruz con ubicaciones de referencia">
+          <path class="state-shape" d="M157 13 L182 34 174 61 195 80 182 104 198 127 183 150 197 176 180 200 193 222 171 247 179 273 154 292 159 322 133 346 115 372 95 352 104 325 87 302 99 277 84 252 99 229 84 204 101 181 88 158 108 135 95 110 118 88 107 62 130 45 128 23Z"/>
+          <circle cx="149" cy="73" r="7"/><circle cx="161" cy="161" r="7"/><circle cx="137" cy="259" r="7"/>
+          <text x="165" y="70">Poza Rica</text><text x="174" y="158">Xalapa</text><text x="148" y="278">Veracruz</text>
+        </svg>
+      </div>
+      <p class="map-caption">Ubicaciones ilustrativas. Consulta cada institución para confirmar su dirección.</p>
+      <div class="map-legend"><i></i> Planteles en el directorio</div>
+    </div>
+    <div class="directory-results">
+      <div class="filter-row">
+        <label for="plantelType">Filtrar por tipo</label>
+        <select id="plantelType">
+          <option value="">Todos los planteles</option>
+          <option>Instituto Tecnológico Superior</option>
+          <option>Universidad Tecnológica</option>
+          <option>Universidad Politécnica</option>
+        </select>
+      </div>
+      <div id="plantelList" class="plantel-list"><div class="loading">Cargando directorio...</div></div>
+    </div>
+  </div>
+  <div class="info-banner">
+    <div class="banner-icon">i</div>
+    <div><b>¿No encuentras un plantel?</b><p>Prueba con el nombre del municipio o elimina los filtros para consultar el directorio completo.</p></div>
+  </div>
+</section>
