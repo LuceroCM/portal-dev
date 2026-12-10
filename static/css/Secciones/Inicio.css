@@ -31,7 +31,7 @@
 .section-rule i{position:absolute;z-index:1;left:8px;top:50%;transform:translateY(-50%);width:43px;height:7px;background:#a51e45}
 .news-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .news-card{background:#fff;border:1px solid #dce2e9;border-radius:12px;padding:16px;min-width:0;display:flex;flex-direction:column}
-.news-art{height:57px;border-radius:8px;margin-bottom:10px}
+.news-art{display:block;width:100%;height:57px;object-fit:cover;border-radius:8px;margin-bottom:10px}
 .art-gold{background:#f6f0df}
 .art-green{background:#dfe8e3}
 .art-rose{background:#eddfdb}

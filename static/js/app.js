@@ -32,6 +32,20 @@ window.PortalDET = {
   state,
   utils: { escapeHTML, formatSiteLabel, normalize, getJSON }
 };
+const desktopSidebarQuery = window.matchMedia("(min-width: 761px)");
+function setSidebarOpen(open) {
+  const isDesktop = desktopSidebarQuery.matches;
+  const sidebar = $("#sidebar");
+  const shell = $(".app-shell");
+  const menuToggle = $("#menuToggle");
+  sidebar.classList.toggle("open", !isDesktop && open);
+  shell.classList.toggle("sidebar-collapsed", isDesktop && !open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+}
+function closeSidebar() {
+  setSidebarOpen(false);
+}
 function setActivePage() {
   const rawHash = (location.hash || "#inicio").slice(1);
   const hashMap = {
@@ -106,7 +120,6 @@ function setActivePage() {
     const pageEl = $("#page-transparencia");
     if (pageEl) pageEl.dataset.view = view || "all";
   }
-  $("#sidebar").classList.remove("open");
 }
 function renderPlanteles(items) {
   state.visiblePlanteles = items;
@@ -280,8 +293,15 @@ function closeModal() { $("#modal").classList.remove("open"); $("#modal").setAtt
 
 window.addEventListener("hashchange",setActivePage);
 $("#menuToggle").addEventListener("click",()=>{
-  const open=$("#sidebar").classList.toggle("open");
-  $("#menuToggle").setAttribute("aria-expanded",String(open));
+  const isOpen = desktopSidebarQuery.matches
+    ? !$(".app-shell").classList.contains("sidebar-collapsed")
+    : $("#sidebar").classList.contains("open");
+  setSidebarOpen(!isOpen);
+});
+setSidebarOpen(desktopSidebarQuery.matches);
+desktopSidebarQuery.addEventListener("change", event => setSidebarOpen(event.matches));
+$("#sidebar").addEventListener("click",event=>{
+  if(event.target.closest("a[href]")) closeSidebar();
 });
 $("#headerSearch").addEventListener("click",()=>{
   if (location.hash === "#oferta") {
