@@ -5,8 +5,70 @@
 .direction-intro small{font-size:11.5px;color:#7a858a}
 .org-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .org-grid article{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;min-height:94px}
+.org-grid article[data-department]{position:relative}
+.org-grid article[hidden]{display:none}
+.department-card-link{position:absolute;inset:0;z-index:1;border-radius:8px}
+.department-card-link:focus-visible{outline:3px solid #d6b77e;outline-offset:2px}
+.direction-back{display:none;position:absolute;left:-42px;top:15px;z-index:2;width:30px;height:30px;border-radius:50%;color:#9a6b76;text-align:center;text-decoration:none;font-size:18px;font-weight:700;line-height:30px}
+.direction-back:hover,.direction-back:focus-visible{background:#f9f5f6;color:var(--wine);outline:1px solid #e4d5da}
+#page-direccion[data-view="academico"] .breadcrumb,
+#page-direccion[data-view="academico"] .page-heading,
+#page-direccion[data-view="academico"] .direction-intro,
+#page-direccion[data-view="academico"] .section-title,
+#page-direccion[data-view="academico"] .info-banner,
+#page-direccion[data-view="planeacion"] .breadcrumb,
+#page-direccion[data-view="planeacion"] .page-heading,
+#page-direccion[data-view="planeacion"] .direction-intro,
+#page-direccion[data-view="planeacion"] .section-title,
+#page-direccion[data-view="planeacion"] .info-banner,
+#page-direccion[data-view="vinculacion"] .breadcrumb,
+#page-direccion[data-view="vinculacion"] .page-heading,
+#page-direccion[data-view="vinculacion"] .direction-intro,
+#page-direccion[data-view="vinculacion"] .section-title,
+#page-direccion[data-view="vinculacion"] .info-banner,
+#page-direccion[data-view="administrativo"] .breadcrumb,
+#page-direccion[data-view="administrativo"] .page-heading,
+#page-direccion[data-view="administrativo"] .direction-intro,
+#page-direccion[data-view="administrativo"] .section-title,
+#page-direccion[data-view="administrativo"] .info-banner,
+#page-direccion[data-view="juridico"] .breadcrumb,
+#page-direccion[data-view="juridico"] .page-heading,
+#page-direccion[data-view="juridico"] .direction-intro,
+#page-direccion[data-view="juridico"] .section-title,
+#page-direccion[data-view="juridico"] .info-banner{display:none}
+#page-direccion[data-view="academico"] .org-grid,
+#page-direccion[data-view="planeacion"] .org-grid,
+#page-direccion[data-view="vinculacion"] .org-grid,
+#page-direccion[data-view="administrativo"] .org-grid,
+#page-direccion[data-view="juridico"] .org-grid{grid-template-columns:minmax(0,1fr)}
+#page-direccion[data-view="academico"] .org-grid article[data-department="academico"],
+#page-direccion[data-view="planeacion"] .org-grid article[data-department="planeacion"],
+#page-direccion[data-view="vinculacion"] .org-grid article[data-department="vinculacion"],
+#page-direccion[data-view="administrativo"] .org-grid article[data-department="administrativo"],
+#page-direccion[data-view="juridico"] .org-grid article[data-department="juridico"]{min-height:240px;padding:28px}
+#page-direccion[data-view="academico"] .org-grid article[data-department="academico"] .direction-back,
+#page-direccion[data-view="planeacion"] .org-grid article[data-department="planeacion"] .direction-back,
+#page-direccion[data-view="vinculacion"] .org-grid article[data-department="vinculacion"] .direction-back,
+#page-direccion[data-view="administrativo"] .org-grid article[data-department="administrativo"] .direction-back,
+#page-direccion[data-view="juridico"] .org-grid article[data-department="juridico"] .direction-back{display:block}
+#page-direccion[data-view="academico"] .org-grid article[data-department="academico"] .department-details,
+#page-direccion[data-view="planeacion"] .org-grid article[data-department="planeacion"] .department-details,
+#page-direccion[data-view="vinculacion"] .org-grid article[data-department="vinculacion"] .department-details,
+#page-direccion[data-view="administrativo"] .org-grid article[data-department="administrativo"] .department-details,
+#page-direccion[data-view="juridico"] .org-grid article[data-department="juridico"] .department-details{display:block}
+#page-direccion[data-view="academico"] .org-grid article[data-department="academico"] .department-summary,
+#page-direccion[data-view="planeacion"] .org-grid article[data-department="planeacion"] .department-summary,
+#page-direccion[data-view="vinculacion"] .org-grid article[data-department="vinculacion"] .department-summary,
+#page-direccion[data-view="administrativo"] .org-grid article[data-department="administrativo"] .department-summary,
+#page-direccion[data-view="juridico"] .org-grid article[data-department="juridico"] .department-summary{display:none}
 .org-grid b{display:block;color:var(--green);font-size:13.5px;margin-bottom:7px}
 .org-grid span{font-size:12px;color:#6c777e;line-height:1.5}
+.department-details{display:none}
+.department-details p{font-size:13px;line-height:1.7;color:#5c686e;margin:12px 0 0}
+.department-head{margin:28px auto 4px;text-align:center}
+.department-head p{margin:10px 0 0;color:#46535b;font-size:14px;line-height:1.5}
+.department-head-name{font-weight:700}
+.department-head-role{font-weight:500}
 
 @media(max-width:900px){
   .org-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
